@@ -895,7 +895,7 @@ function initAudio(){try{AC=AC||new(window.AudioContext||window.webkitAudioConte
 function beep(n){try{if(AC)for(let i=0;i<n;i++){const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.frequency.value=880;g.gain.value=.07;const t=AC.currentTime+i*.25;o.start(t);o.stop(t+.12)}}catch(e){}try{navigator.vibrate&&navigator.vibrate(n===1?80:[80,60,80,60,80])}catch(e){}}
 
 /* ============ NAVIGATION ============ */
-const NAV=[['accueil','Accueil','home'],['oral','Oral','mic'],['questions','Questions','cards'],['fiches','Fiches','book'],['qcm','QCM','check'],['suivi','Progrès','chart']];
+const NAV=[['accueil','Accueil','home'],['fiches','Fiches','book'],['qcm','QCM','check'],['questions','Questions','cards'],['oral','Oral','mic'],['suivi','Progrès','chart']];
 const VIEWS=NAV.map(n=>n[0]);let CUR='accueil';
 function buildNav(){const h=NAV.map(([v,l,i])=>`<button class="navbtn" data-v="${v}">${ic(i,22)}<span>${l}</span></button>`).join('');$('#botNav').innerHTML=h;$('#sideNav').innerHTML=h}
 function go(v){
@@ -916,9 +916,9 @@ function renderHome(){
  const ok=CARDS.filter(c=>S.cards[c.id]==='ok').length;
  const qs=Object.values(S.qcm),tot=qs.reduce((a,x)=>a+x.ok+x.ko,0),good=qs.reduce((a,x)=>a+x.ok,0);
  const tasks=[
-  {k:'oral',v:'oral',t:'Un exposé chronométré',s:'10 minutes à voix haute',i:'mic',c:'#c9654a'},
+  {k:'qcm',v:'qcm',t:'10 questions de QCM',s:'Les connaissances de base',i:'check',c:'#2f7a73'},
   {k:'cards',v:'questions',t:'10 questions du jury',s:'Réponds avant de voir les pistes',i:'cards',c:'#3a6ea5'},
-  {k:'qcm',v:'qcm',t:'10 questions de QCM',s:'Les connaissances de base',i:'check',c:'#2f7a73'}];
+  {k:'oral',v:'oral',t:'Un exposé chronométré',s:'10 minutes à voix haute',i:'mic',c:'#c9654a'}];
  const doneN=tasks.filter(t=>(td[t.k]||0)>=GOAL[t.k]).length;
  const st=streak();
  const doy=Math.floor((new Date()-new Date(new Date().getFullYear(),0,0))/864e5);
