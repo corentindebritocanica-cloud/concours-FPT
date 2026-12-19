@@ -1,5 +1,5 @@
 // Cache hors ligne. Incrémenter VERSION à chaque mise à jour de index.html.
-const VERSION='v1';
+const VERSION='v2';
 const CACHE='prepa-psy-'+VERSION;
 const CORE=['./','./index.html','./manifest.webmanifest','./icons/apple-touch-icon.png','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});

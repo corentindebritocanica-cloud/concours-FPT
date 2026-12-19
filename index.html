@@ -29,7 +29,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:650;letter-spacing:-.01em;line-hei
 </head>
 <body>
 <style>
-.app{display:grid;min-height:100vh;grid-template-columns:1fr}
+.app{display:grid;min-height:100vh;grid-template-columns:minmax(0,1fr)}
+.app>div{min-width:0}
+html,body{overflow-x:hidden;max-width:100%}
+.main{overflow-wrap:break-word}
+.grid2>*,.today>*{min-width:0}
+@media(max-width:360px){.kpi{padding:12px 4px}.kpi .rw svg{width:58px;height:58px}}
 .side{display:none}
 .main{padding:calc(16px + env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom));max-width:760px;width:100%;margin:0 auto}
 .topbar{display:flex;align-items:center;gap:10px;margin:0 0 18px}
@@ -42,7 +47,7 @@ nav.bottom{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-
 .navbtn{border:0;background:none;color:var(--mut);font:600 .68rem var(--sans);display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:16px;cursor:pointer;min-height:52px}
 .navbtn[aria-current=page]{color:var(--acc);background:var(--acc-soft)}
 @media(min-width:960px){
- .app{grid-template-columns:248px 1fr}
+ .app{grid-template-columns:248px minmax(0,1fr)}
  .side{display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;padding:26px 16px;border-right:1px solid var(--line);background:var(--surf)}
  .side .brand{margin:0 8px 22px;flex:none}
  .side .navbtn{flex-direction:row;justify-content:flex-start;gap:12px;font-size:.95rem;padding:11px 14px;min-height:0}
@@ -244,6 +249,8 @@ details.fiche[open]>summary .num{background:var(--acc);color:var(--acc-ink)}
 .fb th{background:var(--surf2);font-weight:600}
 .fb a{color:var(--acc)}
 .fb h4{font-family:var(--serif);margin:1em 0 .3em}
+.fb td,.fb th{hyphens:auto;-webkit-hyphens:auto}
+@media(max-width:600px){.fb table,.fb tbody,.fb tr,.fb td{display:block;width:100%}.fb tr:first-child{display:none}.fb tr{border-bottom:1px solid var(--line)}.fb tr:last-child{border-bottom:0}.fb td{border:0;padding:4px 12px}.fb td:first-child{padding-top:10px;font-weight:700;color:var(--acc)}.fb td:last-child{padding-bottom:10px}}
 .fb .notes{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
 </style>
 <section id="v-fiches" class="view" hidden>
