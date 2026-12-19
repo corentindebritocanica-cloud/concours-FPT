@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prépa concours psychologue territorial</title>
+<meta name="claude:search" content="Application de révision pour l'oral du concours de psychologue territorial : séance du jour, chronomètre d'exposé et d'entretien, cartes de questions du jury par thème, fiches de révision classées, QCM et suivi des progrès avec série de jours. Design chaleureux de carnet d'étude, clair ou sombre, pensé pour le téléphone et l'ordinateur.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f5d62">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Prépa Psy">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e8;--surf:#fffdf8;--surf2:#f0e9dc;--ink:#1c2331;--mut:#6a7180;--line:#e5dccd;--acc:#2f5d62;--acc-ink:#fff;--acc-soft:#e2edeb;--gold:#c27f30;--coral:#c9654a;--ok:#2e7d4f;--bad:#b3402f;--sh:0 1px 2px rgba(40,30,10,.05),0 6px 20px -8px rgba(40,30,10,.12);--r:18px;--serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11151b;--surf:#181e26;--surf2:#202832;--ink:#eef1f5;--mut:#9aa4b2;--line:#2a333e;--acc:#7cc6bd;--acc-ink:#0c1918;--acc-soft:#1b3230;--gold:#e3a95c;--coral:#ec8d71;--ok:#6fcf97;--bad:#f08b80;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px -10px rgba(0,0,0,.5)}}
+:root[data-theme=dark]{--bg:#11151b;--surf:#181e26;--surf2:#202832;--ink:#eef1f5;--mut:#9aa4b2;--line:#2a333e;--acc:#7cc6bd;--acc-ink:#0c1918;--acc-soft:#1b3230;--gold:#e3a95c;--coral:#ec8d71;--ok:#6fcf97;--bad:#f08b80;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px -10px rgba(0,0,0,.5)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:650;letter-spacing:-.01em;line-height:1.2}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+.ic{flex:none;vertical-align:middle}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;min-height:100vh;grid-template-columns:1fr}
+.side{display:none}
+.main{padding:calc(16px + env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom));max-width:760px;width:100%;margin:0 auto}
+.topbar{display:flex;align-items:center;gap:10px;margin:0 0 18px}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.logo{width:36px;height:36px;border-radius:11px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-family:var(--serif);font-weight:650;font-size:1.05rem;flex:none}
+.brand b{font-family:var(--serif);font-size:1.02rem;display:block;line-height:1.15}
+.brand small{color:var(--mut);font-size:.78rem}
+.iconbtn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surf);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+nav.bottom{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;background:color-mix(in srgb,var(--surf) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);display:grid;grid-template-columns:repeat(6,1fr);padding:6px}
+.navbtn{border:0;background:none;color:var(--mut);font:600 .68rem var(--sans);display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:16px;cursor:pointer;min-height:52px}
+.navbtn[aria-current=page]{color:var(--acc);background:var(--acc-soft)}
+@media(min-width:960px){
+ .app{grid-template-columns:248px 1fr}
+ .side{display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;padding:26px 16px;border-right:1px solid var(--line);background:var(--surf)}
+ .side .brand{margin:0 8px 22px;flex:none}
+ .side .navbtn{flex-direction:row;justify-content:flex-start;gap:12px;font-size:.95rem;padding:11px 14px;min-height:0}
+ .side .foot{margin-top:auto;padding:0 8px;color:var(--mut);font-size:.8rem}
+ nav.bottom,.topbar .brand{display:none}
+ .topbar{justify-content:flex-end}
+ .main{padding:28px 40px 60px;max-width:880px}
+}
+/* composants */
+.view[hidden]{display:none}
+.view{animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.h-eyebrow{font:600 .74rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:26px 0 10px}
+.h-page{font-size:1.75rem;margin:0 0 4px}
+.lead{color:var(--mut);margin:0 0 18px;font-size:.95rem}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.card+.card{margin-top:12px}
+.mut{color:var(--mut)}.small{font-size:.86rem}
+.btn{font:600 .95rem var(--sans);cursor:pointer;border-radius:14px;border:1px solid var(--line);background:var(--surf);color:var(--ink);padding:11px 16px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn.ghost{background:transparent}
+.btn.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.btn.ko{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}
+.btn.danger{color:var(--bad)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.block{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row.sp{justify-content:space-between}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:700px){.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}}
+.bar{height:7px;background:var(--surf2);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .4s}
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 .76rem var(--sans);padding:4px 10px;border-radius:99px;background:var(--surf2);color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -18px 4px;padding-left:18px;padding-right:18px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:600 .84rem var(--sans);padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--surf);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--c,var(--acc));flex:none}
+.seg{display:flex;background:var(--surf2);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:none;font:600 .88rem var(--sans);color:var(--mut);padding:10px;border-radius:11px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--surf);color:var(--ink);box-shadow:var(--sh)}
+input[type=text],input[type=search],input[type=date],textarea{font:inherit;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surf);color:var(--ink)}
+textarea{min-height:88px;resize:vertical}
+label{display:block}
+.warnbox{border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));background:color-mix(in srgb,var(--gold) 9%,var(--surf));padding:12px 14px;border-radius:14px;margin:0 0 12px;font-size:.92rem}
+.empty{text-align:center;padding:30px 18px;color:var(--mut)}
+</style>
+
+<div class="app">
+<aside class="side" aria-label="Navigation principale">
+  <div class="brand"><div class="logo">Ψ</div><div><b>Prépa Psy territorial</b><small>Entretien avec le jury</small></div></div>
+  <div id="sideNav"></div>
+  <div class="foot">Données enregistrées dans ce navigateur. Sauvegarde dans Progrès.</div>
+</aside>
+
+<div>
+<main class="main">
+ <div class="topbar">
+  <div class="brand"><div class="logo">Ψ</div><div><b>Prépa Psy territorial</b><small>Entretien avec le jury</small></div></div>
+  <button class="iconbtn" data-act="theme" id="themeBtn" aria-label="Changer le thème"></button>
+ </div>
+ <div id="dbwarn" class="warnbox" hidden>Sauvegarde locale indisponible dans ce navigateur : pense à copier ta sauvegarde (onglet Progrès).</div>
+
+<!-- ACCUEIL -->
+<style>
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:22px 20px;background:linear-gradient(135deg,var(--acc) 0%,color-mix(in srgb,var(--acc) 70%,#0b1f22) 100%);color:var(--acc-ink);box-shadow:var(--sh)}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--gold) 55%,transparent),transparent 70%);opacity:.55}
+.hero h2{font-size:1.6rem;margin:0 0 4px;color:inherit}
+.hero p{margin:0;opacity:.85;font-size:.92rem}
+.hero .cd{display:flex;align-items:flex-end;gap:14px;margin-top:18px;position:relative;z-index:1}
+.hero .num{font-family:var(--serif);font-size:3.2rem;line-height:.9;font-weight:650}
+.hero .cd small{display:block;opacity:.85;font-size:.85rem}
+.hero .datebtn{margin-left:auto;background:rgba(255,255,255,.16);color:inherit;border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:8px 12px;font:600 .82rem var(--sans);cursor:pointer}
+.hero input[type=date]{max-width:170px;background:rgba(255,255,255,.95);color:#1c2331}
+.today{display:grid;gap:10px}
+.task{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--surf);cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.task .tic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);flex:none}
+.task b{display:block;font-size:.98rem}.task small{color:var(--mut)}
+.task .tr{margin-left:auto;display:flex;align-items:center;gap:10px}
+.task.done{background:color-mix(in srgb,var(--ok) 7%,var(--surf));border-color:color-mix(in srgb,var(--ok) 35%,var(--line))}
+.streak{display:flex;align-items:center;gap:14px}
+.streak .fl{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--coral) 15%,transparent);color:var(--coral)}
+.kpi{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:16px 10px}
+.kpi .rw{position:relative;display:grid;place-items:center}
+.kpi .rw span{position:absolute;font:700 .95rem var(--sans)}
+.kpi small{color:var(--mut);font-size:.8rem;line-height:1.3}
+.themerow{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;font:inherit;color:inherit;text-align:left}
+.themerow:last-child{border-bottom:0}
+.themerow .tn{flex:1;min-width:0}
+.themerow .bar{margin-top:6px}
+.tip{display:flex;gap:12px;align-items:flex-start}
+.tip .ti{color:var(--gold);margin-top:2px}
+</style>
+<section id="v-accueil" class="view" hidden></section>
+
+<!-- ORAL -->
+<style>
+.timerwrap{display:flex;flex-direction:column;align-items:center;padding:22px 16px 18px}
+.tring{position:relative;width:min(270px,76vw);aspect-ratio:1}
+.tring svg{width:100%;height:100%}
+.tring .ctr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 30px}
+.tclock{font:700 3.1rem/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tphase{font-family:var(--serif);font-weight:650;font-size:1.02rem;margin-top:8px}
+.tsub{color:var(--mut);font-size:.82rem}
+.tcontrols{display:flex;gap:10px;margin-top:16px;justify-content:center;flex-wrap:wrap}
+.tcontrols .main-btn{width:66px;height:66px;border-radius:50%;padding:0}
+.tip-box{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--acc-soft);font-size:.93rem;text-align:center;max-width:460px}
+.qlive{margin-top:12px;width:100%;max-width:520px;padding:16px;border-radius:16px;border:1px dashed var(--acc);background:var(--surf)}
+.qlive p{font-family:var(--serif);font-size:1.15rem;margin:.4em 0 .8em}
+.steps{list-style:none;padding:0;margin:0;position:relative}
+.steps li{position:relative;padding:0 0 12px 40px}
+.steps li::before{content:"";position:absolute;left:15px;top:30px;bottom:0;width:2px;background:var(--line)}
+.steps li:last-child::before{display:none}
+.steps .n{position:absolute;left:0;top:6px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 .82rem var(--sans);background:var(--surf2);color:var(--mut);border:2px solid var(--bg)}
+.steps li.cur .n{background:var(--acc);color:var(--acc-ink)}
+.steps li.past .n{background:var(--acc-soft);color:var(--acc)}
+.steps details{background:var(--surf);border:1px solid var(--line);border-radius:14px}
+.steps summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;align-items:center;gap:8px}
+.steps summary::-webkit-details-marker{display:none}
+.steps summary b{flex:1}
+.steps .body{padding:0 14px 14px}
+.steps textarea{min-height:70px;margin-top:6px}
+.sc{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;margin:.8em 0}
+.sc input[type=range]{width:100%;grid-column:1/-1;accent-color:var(--acc)}
+.sc b{font-variant-numeric:tabular-nums;color:var(--acc)}
+</style>
+<section id="v-oral" class="view" hidden>
+ <h1 class="h-page">Exposé et entretien</h1>
+ <p class="lead">25 min dont 10 min d'exposé maximum sur ta formation et ton projet. Parle à voix haute, debout si possible.</p>
+ <div class="seg" role="group" aria-label="Mode">
+  <button data-act="mode" data-m="expose" aria-pressed="true">Exposé · 10 min</button>
+  <button data-act="mode" data-m="full" aria-pressed="false">Entretien complet · 25 min</button>
+ </div>
+ <div class="card timerwrap" style="margin-top:12px">
+  <div class="tring" id="tRing"></div>
+  <div class="tcontrols">
+   <button class="btn ghost" data-act="treset" aria-label="Remettre à zéro" id="bReset"></button>
+   <button class="btn pri main-btn" data-act="ttoggle" id="bToggle" aria-label="Démarrer"></button>
+   <button class="btn ghost" data-act="tfinish" id="bFinish">Terminer</button>
+  </div>
+  <div class="tip-box" id="tTip" aria-live="polite">Appuie sur lecture pour lancer le chrono. Un bip marque chaque changement de partie.</div>
+  <div class="qlive" id="qBox" hidden><span class="pill" id="qCat"></span><p id="qTxt"></p><button class="btn" data-act="nextq">Question suivante</button></div>
+ </div>
+ <div id="evalBox" class="card" hidden style="margin-top:12px"></div>
+ <div class="h-eyebrow">Ma trame · une phrase-clé par partie, pas un texte à lire</div>
+ <ol class="steps" id="phList"></ol>
+</section>
+
+<!-- QUESTIONS -->
+<style>
+.deckhead{display:flex;align-items:center;gap:10px;margin:6px 0 12px}
+.deckhead .bar{flex:1}
+.qcard{position:relative;overflow:hidden;padding:22px 20px 20px;min-height:260px;display:flex;flex-direction:column}
+.qcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.qcard .cat{display:inline-flex;align-items:center;gap:7px;font:600 .78rem var(--sans);color:var(--c);text-transform:uppercase;letter-spacing:.05em}
+.qcard .q{font-family:var(--serif);font-weight:500;font-size:1.38rem;line-height:1.3;margin:14px 0 18px}
+.qcard .hint{color:var(--mut);font-size:.86rem;margin-top:auto}
+.pistes{margin:0;padding:14px 16px 14px 34px;background:var(--surf2);border-radius:14px}
+.pistes li{margin:.35em 0}
+.status{position:absolute;top:18px;right:16px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.navrow{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+</style>
+<section id="v-questions" class="view" hidden>
+ <h1 class="h-page">Questions du jury</h1>
+ <p class="lead">Réponds à voix haute 1 à 2 minutes, puis compare avec les pistes. Personnalise avec ton vécu.</p>
+ <div class="chips" id="cChips" role="group" aria-label="Thème"></div>
+ <div class="row sp" style="margin-bottom:4px">
+  <div class="seg" role="group" aria-label="Filtre" style="flex:1;max-width:360px">
+   <button data-act="conly" data-v="0" id="cAll" aria-pressed="true">Toutes</button>
+   <button data-act="conly" data-v="1" id="cOnly" aria-pressed="false">À travailler</button>
+  </div>
+  <button class="iconbtn" data-act="cshuf" aria-label="Mélanger" id="bShuf"></button>
+ </div>
+ <div class="deckhead"><span class="small mut" id="cCount"></span><div class="bar"><i id="cBar"></i></div></div>
+ <div id="cView"></div>
+</section>
+
+<!-- FICHES -->
+<style>
+.search{position:relative;margin:0 0 6px}
+.search .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mut)}
+.search input{padding-left:42px}
+.fgroup{margin-top:22px}
+.fgroup h2{font-size:1.1rem;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.fgroup h2 .gi{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+details.fiche{background:var(--surf);border:1px solid var(--line);border-radius:16px;margin:0 0 8px;box-shadow:var(--sh)}
+details.fiche>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:12px;font-weight:600}
+details.fiche>summary::-webkit-details-marker{display:none}
+details.fiche>summary .num{width:28px;height:28px;border-radius:9px;background:var(--surf2);display:grid;place-items:center;font:700 .78rem var(--sans);color:var(--mut);flex:none}
+details.fiche>summary .t{flex:1}
+details.fiche>summary .chev{transition:transform .2s;color:var(--mut)}
+details.fiche[open]>summary .chev{transform:rotate(90deg)}
+details.fiche[open]>summary .num{background:var(--acc);color:var(--acc-ink)}
+.fb{padding:2px 18px 18px;font-size:.95rem}
+.fb ul{padding-left:1.2em;margin:.4em 0}.fb li{margin:.38em 0}
+.fb b{color:var(--ink)}
+.fb table{border-collapse:separate;border-spacing:0;width:100%;font-size:.9rem;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:.4em 0}
+.fb th,.fb td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.fb tr:last-child td{border-bottom:0}
+.fb th{background:var(--surf2);font-weight:600}
+.fb a{color:var(--acc)}
+.fb h4{font-family:var(--serif);margin:1em 0 .3em}
+.fb .notes{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+</style>
+<section id="v-fiches" class="view" hidden>
+ <h1 class="h-page">Fiches de révision</h1>
+ <p class="lead">Les connaissances à maîtriser, classées par thème. Ajoute tes propres notes sous chaque fiche.</p>
+ <div class="search"><span id="sIc"></span><input type="search" id="fSearch" placeholder="Chercher : secret, NOTRe, CRIP, budget…" aria-label="Chercher dans les fiches"></div>
+ <div id="fList"></div>
+</section>
+
+<!-- QCM -->
+<style>
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{border:1px solid var(--line);background:var(--surf);border-radius:16px;padding:14px;text-align:left;cursor:pointer;font:inherit;color:inherit;display:flex;flex-direction:column;gap:8px;min-height:118px;box-shadow:var(--sh)}
+.tile b{font-size:.95rem;line-height:1.25}
+.tile small{color:var(--mut);margin-top:auto}
+.tile:disabled{opacity:.45;cursor:default}
+.tile.feature{grid-column:1/-1;flex-direction:row;align-items:center;background:var(--acc);color:var(--acc-ink);border-color:var(--acc);min-height:0;padding:18px}
+.tile.feature small{color:inherit;opacity:.85;margin:0}
+.qrun .q{font-family:var(--serif);font-weight:500;font-size:1.25rem;line-height:1.35;margin:10px 0 16px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 8px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surf);font:inherit;color:inherit;cursor:pointer;min-height:54px}
+.opt .l{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--surf2);font:700 .85rem var(--sans);flex:none}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--surf))}
+.opt.good .l{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--surf))}
+.opt.bad .l{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.fbk{padding:12px 14px;border-radius:14px;background:var(--surf2);margin:12px 0;font-size:.93rem}
+.result{text-align:center;padding:26px 18px}
+.result .big{font-family:var(--serif);font-size:3rem;font-weight:650;line-height:1}
+</style>
+<section id="v-qcm" class="view" hidden>
+ <h1 class="h-page">QCM</h1>
+ <p class="lead">Vérifie tes connaissances. Les erreurs reviennent dans « Mes erreurs » jusqu'à ce que tu les réussisses.</p>
+ <div id="qView"></div>
+</section>
+
+<!-- PROGRÈS -->
+<style>
+.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.heat span{aspect-ratio:1;border-radius:6px;background:var(--surf2)}
+.heat span.l1{background:color-mix(in srgb,var(--acc) 30%,var(--surf2))}
+.heat span.l2{background:color-mix(in srgb,var(--acc) 60%,var(--surf2))}
+.heat span.l3{background:var(--acc)}
+.heat span.td{outline:2px solid var(--gold);outline-offset:1px}
+.heatlbl{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;font-size:.7rem;color:var(--mut);text-align:center;margin-bottom:4px}
+.sess{display:flex;gap:12px;align-items:flex-start}
+.sess .av{width:46px;height:46px;border-radius:13px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;font:700 .95rem var(--sans);flex:none}
+</style>
+<section id="v-suivi" class="view" hidden></section>
+</main>
+</div>
+</div>
+
+<nav class="bottom" aria-label="Navigation" id="botNav"></nav>
+
+<script>
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mmss=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>dkey(new Date());
+
+/* ============ ICÔNES ============ */
+const ICON={home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',cards:'<rect x="3" y="7" width="13" height="14" rx="2.5"/><path d="M8 3h10.5A2.5 2.5 0 0 1 21 5.5V16"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 0 2 1h14"/><path d="M9 7h7M9 11h5"/>',check:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="m8 12 3 3 5-6"/>',chart:'<path d="M4 20V11M10 20V5M16 20v-6M3 20h18"/>',flame:'<path d="M12 22c4 0 7-2.8 7-7 0-4-3-6.5-4-10-2 1.6-3 3.8-3 6-1.2-.8-2-2-2.2-3.6C7.6 9.5 5 12 5 15c0 4.2 3 7 7 7z"/>',play:'<path d="M8 5v14l11-7z" fill="currentColor"/>',pause:'<path d="M8 5v14M16 5v14" stroke-width="3"/>',reset:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',right:'<path d="M5 12h14M13 6l6 6-6 6"/>',left:'<path d="M19 12H5M11 6l-6 6 6 6"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',shuffle:'<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',chev:'<path d="m9 6 6 6-6 6"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>',scale:'<path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/>',landmark:'<path d="M3 21h18M5 21V10M10 21V10M14 21V10M19 21V10M2 10l10-6 10 6z"/>',coins:'<ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M15 11.5c3.3 0 6 1.3 6 3v4c0 1.7-2.7 3-6 3-2 0-3.8-.5-4.9-1.3"/>',users:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/>',shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',news:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>',grad:'<path d="M2 9 12 4l10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>',copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>'};
+const ic=(n,s=20)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+function ring(p,size=72,st=7,col='var(--acc)'){const r=(size-st)/2,c=2*Math.PI*r,k=Math.min(1,Math.max(0,p||0));return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--surf2)" stroke-width="${st}"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${st}" stroke-linecap="round" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${(c*(1-k)).toFixed(2)}" transform="rotate(-90 ${size/2} ${size/2})"/></svg>`}
+
+/* ============ DONNÉES : PHASES, CRITÈRES ============ */
+const PHASES=[
+ {id:'p1',t:'Accroche',d:30,tip:"Qui tu es en une phrase, puis annonce ton plan en une phrase."},
+ {id:'p2',t:'Parcours et formation',d:120,tip:"Cursus, spécialité, mémoire, stages marquants : pourquoi ce chemin mène à ce poste."},
+ {id:'p3',t:'Expériences et stages',d:180,tip:"2 ou 3 expériences : contexte, ta mission, ce que tu en retiens, compétences utiles en collectivité. Rien d'identifiable."},
+ {id:'p4',t:'Pourquoi le territorial',d:90,tip:"Service public, publics variés, équipes pluridisciplinaires, prévention, travail en réseau."},
+ {id:'p5',t:'Projet professionnel',d:150,tip:"Ce que tu veux faire, dans quel type de service, ce que tu apportes, comment tu évolues."},
+ {id:'p6',t:'Conclusion',d:30,tip:"Une phrase de clôture qui ouvre vers les questions du jury."}
+];
+const CRITERES=['Structure claire','Respect du temps','Ancrage territorial','Exemples concrets','Voix et posture','Projet cohérent'];
+
+/* ============ DONNÉES : QUESTIONS DU JURY ============ */
+const CATS={P:'Parcours et motivation',D:'Posture et déontologie',M:'Missions et terrain',C:'Collectivités',S:'Statut et agents',F:'Finances et services publics',G:'Questions générales',A:'Actualité des territoires',E:'Lois et politiques publiques',L:'Management et situations',X:'Questions pièges'};
+const CARDS=[
+{id:'P1',c:'P',q:"Présentez-vous en trois minutes, sans lire votre CV.",a:["Fil rouge : qui je suis, d'où je viens, ce que je cherche.","Une formation clé et une ou deux expériences qui illustrent.","Finir sur le lien avec le poste territorial.","S'entraîner au chrono : 3 minutes, pas plus."]},
+{id:'P2',c:'P',q:"Pourquoi la fonction publique territoriale ?",a:["Service à toute la population, pas seulement à une patientèle choisie.","Équipes pluridisciplinaires, travail en réseau, action collective et prévention.","Diversité des publics et des missions.","Éviter « la sécurité de l'emploi » comme argument central."]},
+{id:'P3',c:'P',q:"Pourquoi cette collectivité, ce département ?",a:["Se renseigner : population, grands enjeux, projets, organisation de la direction des solidarités.","Relier une action concrète du territoire à tes compétences.","Ne pas réciter le site internet : montrer que tu connais les publics."]},
+{id:'P4',c:'P',q:"Quelles sont vos qualités et vos points à améliorer ?",a:["Deux ou trois qualités, chacune illustrée par un exemple.","Un vrai axe de progrès + ce que tu fais pour progresser (ex. connaissance du fonctionnement institutionnel, formation CNFPT).","Pas de faux défaut du type « je suis perfectionniste »."]},
+{id:'P5',c:'P',q:"Racontez une expérience ou un stage qui vous a marquée. Qu'en avez-vous retenu ?",a:["Situation, ton rôle, difficulté, ce que tu as fait, ce que tu en retires.","Choisir une expérience en lien avec les missions (enfance, équipes, institution).","Parler de pratiques, jamais de personnes identifiables."]},
+{id:'P6',c:'P',q:"Vous venez du libéral (ou d'un autre cadre) : pourquoi changer, et que vous apporte votre expérience ?",a:["Motivation positive : le collectif, l'équipe, les politiques de prévention.","Compétences transférables : autonomie, évaluation clinique, relation aux usagers, rigueur des écrits.","Reconnaître ce qu'il reste à apprendre : circuits institutionnels, hiérarchie.","Être claire sur le cumul d'activités : règles à vérifier avant (autorisation, déontologue)."]},
+{id:'P7',c:'P',q:"Où vous voyez-vous dans cinq ans ?",a:["Un projet réaliste dans la collectivité : consolider ta pratique, projets transversaux (prévention, parentalité, formation).","Montrer à la fois stabilité et envie d'évoluer."]},
+{id:'P8',c:'P',q:"Que vous ont apporté vos études et vos stages pour ce poste ?",a:["Relier formation et compétences : entretien clinique, évaluation, développement, psychopathologie.","Stages : réalité des équipes et des institutions.","Mémoire de recherche : esprit d'analyse, rédaction de synthèses."]},
+
+{id:'D1',c:'D',q:"Quel est le rôle du psychologue dans une collectivité ?",a:["Statut : étudier les rapports entre vie psychique et comportements individuels et collectifs pour favoriser l'autonomie de la personne.","Actions préventives et curatives, selon le cadre du service.","Appui aux équipes : analyse des pratiques, expertise clinique, formation.","Contribution aux projets de service. Reste un psychologue (code de déontologie) dans une administration."]},
+{id:'D2',c:'D',q:"Comment concilier secret professionnel, travail d'équipe et hiérarchie ?",a:["Le secret protège l'usager, il n'est pas celui de l'institution.","Partager le strict nécessaire, avec des professionnels tenus au secret et concourant à la même mission.","Ne pas transmettre le contenu des entretiens à la hiérarchie : une synthèse utile et non intrusive.","Informer la personne de ce qui est partagé. En protection de l'enfance, un partage est encadré par la loi (CASF, art. L.226-2-2)."]},
+{id:'D3',c:'D',q:"Un enfant vous révèle des violences en entretien. Que faites-vous ?",a:["Sur le moment : accueillir, écouter, ne pas suggérer, ne pas promettre le secret absolu.","Évaluer le danger immédiat. Alerter la hiérarchie selon le circuit interne.","Information préoccupante à la CRIP du département ; si danger grave et immédiat, signalement au procureur sans délai.","Informer l'enfant et les parents sauf si cela va contre l'intérêt de l'enfant.","Tracer par écrit, de façon factuelle. Ne pas enquêter : ce n'est pas ton rôle."]},
+{id:'D4',c:'D',q:"Votre direction vous demande le contenu d'un entretien ou un avis sur un usager. Que répondez-vous ?",a:["Rappeler le cadre déontologique et légal.","Proposer une synthèse écrite limitée à l'utile, avec une finalité claire et l'information de la personne.","Refuser de livrer le contenu des entretiens ; proposer un compromis (réunion de synthèse, note neutre).","En cas de pression : déontologue de la collectivité, collègues psychologues, commission nationale consultative de déontologie des psychologues."]},
+{id:'D5',c:'D',q:"Vous êtes en désaccord avec une décision de votre supérieur sur une situation clinique. Que faites-vous ?",a:["Échange argumenté et factuel d'abord.","Distinguer l'autorité hiérarchique (organisation) et l'indépendance technique du psychologue (clinique).","Écrire si nécessaire, chercher un tiers (réunion de synthèse, collègues).","L'obéissance hiérarchique a une limite : l'ordre manifestement illégal et gravement dommageable. Rester loyale à l'institution."]},
+{id:'D6',c:'D',q:"On vous demande une évaluation destinée à un juge sur une personne que vous suivez. Que faites-vous ?",a:["En principe, on évite de cumuler accompagnement et expertise pour la même personne (neutralité).","Distinguer une expertise judiciaire (missions d'un expert désigné) d'un écrit d'évaluation depuis ta place institutionnelle.","Limiter le contenu à l'utile, informer la personne. Vérifier la formulation dans le code de déontologie."]},
+{id:'D7',c:'D',q:"Comment garantir la confidentialité des dossiers et des données dans une collectivité ?",a:["Dossiers psychologiques conservés sous ta responsabilité, stockage sécurisé et séparé.","Outils partagés : droits d'accès limités, pas de données identifiantes par messagerie non sécurisée.","RGPD : les données de santé sont sensibles ; s'appuyer sur le délégué à la protection des données ; durées de conservation ; information des personnes."]},
+{id:'D8',c:'D',q:"Neutralité et laïcité : comment les appliquez-vous face à un usager ?",a:["Le fonctionnaire doit la neutralité et l'égalité de traitement : pas de manifestation de ses opinions dans l'exercice.","L'usager, lui, n'est pas soumis à cette obligation.","La laïcité n'empêche pas d'entendre les croyances comme éléments cliniques, avec respect de la dignité."]},
+
+{id:'M1',c:'M',q:"Comment travaillez-vous avec les autres professionnels (travailleurs sociaux, médecins, éducateurs, magistrats) ?",a:["Complémentarité : chacun son champ, sans confusion des rôles.","Réunions de synthèse et de réseau, partage d'informations utiles, langage clair sans jargon.","Partenaires : éducation nationale, justice, santé, associations. Un exemple concret vécu."]},
+{id:'M2',c:'M',q:"Comment rendez-vous compte de votre activité aux décideurs ?",a:["Rapport d'activité anonymisé : nombre de situations, types de demandes, délais, actions collectives.","Éléments qualitatifs : ce que ton intervention change.","Traduire les enjeux psychologiques en enjeux de politique publique. Jamais d'éléments nominatifs."]},
+{id:'M3',c:'M',q:"Un agent de la collectivité en souffrance au travail vient vous voir. Comment procédez-vous ?",a:["Accueil et écoute, cadre rappelé (confidentialité et limites).","Orientation possible vers la médecine de prévention, l'assistante sociale du personnel.","Si risque : alerte selon le circuit.","Distinguer l'individuel du collectif : remonter des constats généraux, sans noms, à la DRH pour la prévention des risques psychosociaux."]},
+{id:'M4',c:'M',q:"Une équipe de professionnels est tendue ou épuisée. Que proposez-vous ?",a:["Diagnostic partagé avec l'encadrement.","Analyse des pratiques, supervision, régulation d'équipe (éventuellement intervenant extérieur).","Travail sur le sens, l'organisation, la charge. Rester dans ton rôle : ne pas devenir le confident de tous."]},
+{id:'M5',c:'M',q:"Comment intervenez-vous en prévention plutôt qu'en réparation ?",a:["Actions collectives : groupes de parole de parents, formations de professionnels, soutien à la parentalité.","Repérage précoce, travail avec PMI, crèches, écoles.","Évaluer l'impact des actions."]},
+{id:'M6',c:'M',q:"Comment accueillez-vous une famille qui conteste ou refuse l'intervention ?",a:["Comprendre ses représentations de la protection de l'enfance.","Transparence sur le cadre et ce qui peut être transmis ; chercher l'adhésion.","Pas de jugement de valeur ; reconnaître les ressources de la famille.","Si danger : la protection de l'enfant prime."]},
+{id:'M7',c:'M',q:"Quels sont, selon vous, les enjeux actuels pour un psychologue en collectivité ?",a:["Santé mentale (jeunes, parents, agents) ; protection de l'enfance sous tension ; contraintes budgétaires ; vieillissement ; qualité de vie au travail.","À actualiser : prépare 2 ou 3 faits récents et sourcés sur le territoire visé."]},
+
+{id:'C1',c:'C',q:"Comment est organisée une collectivité territoriale ?",a:["Assemblée délibérante élue (conseil) : vote les politiques et le budget.","Exécutif (maire, président) : prépare et exécute.","Administration dirigée par le DGS : directions et services. Élus = orientations, agents = mise en œuvre."]},
+{id:'C2',c:'C',q:"Quelles sont les compétences du département en matière sociale ?",a:["Chef de file de l'action sociale.","ASE, PMI, personnes âgées (APA), personnes handicapées (MDPH, PCH), insertion (RSA).","Coordination avec les CCAS et les communes."]},
+{id:'C3',c:'C',q:"Quelle différence entre commune, EPCI, département et région ?",a:["Commune : proximité. EPCI : groupement de communes exerçant des compétences transférées.","Département : solidarités et territoire. Région : développement économique, formation, transports, lycées.","Aucune collectivité n'exerce de tutelle sur une autre (art. 72 de la Constitution)."]},
+{id:'C4',c:'C',q:"Qu'est-ce que la décentralisation ? Pourquoi ?",a:["Transfert de compétences de l'État vers des collectivités élues.","Repères : lois Defferre 1982, réforme constitutionnelle 2003, NOTRe 2015, 3DS 2022.","But : rapprocher la décision du citoyen. Ne pas confondre avec la déconcentration (services de l'État sur le territoire)."]},
+{id:'C5',c:'C',q:"Quels sont les droits et obligations d'un fonctionnaire ?",a:["Droits : liberté d'opinion, droit syndical, grève, formation, protection fonctionnelle, rémunération.","Obligations : dignité, impartialité, intégrité, probité, neutralité, laïcité, secret professionnel, discrétion, obéissance hiérarchique, information du public."]},
+{id:'C6',c:'C',q:"Quels sont les principes du service public ?",a:["Égalité, continuité, adaptabilité (mutabilité).","S'y ajoutent neutralité et transparence.","Traduction concrète : accueil sans discrimination, permanence du service, adaptation aux besoins."]},
+{id:'C7',c:'C',q:"Quels partenaires pour un psychologue territorial ?",a:["Éducation nationale, justice (juge des enfants, parquet), santé (hôpitaux, CMP), associations habilitées, CAF, MDPH.","Travail en réseau, respect des compétences de chacun, secret partagé encadré."]},
+{id:'C8',c:'C',q:"Qu'est-ce qu'une information préoccupante ?",a:["Information transmise à la cellule départementale (CRIP) sur un mineur en danger ou en risque de l'être.","Suites : évaluation, puis classement, mesure administrative ou saisine du procureur.","Différente du signalement, adressé au procureur."]},
+{id:'C9',c:'C',q:"Mesure administrative ou judiciaire de protection de l'enfance : quelle différence ?",a:["Administrative : avec l'accord des parents (ex. AED, accueil provisoire), à l'initiative du département.","Judiciaire : décidée par le juge des enfants (ex. AEMO, placement).","Principe : privilégier le cadre contractuel quand c'est possible."]},
+{id:'C10',c:'C',q:"Que savez-vous du Code général de la fonction publique ?",a:["Entré en vigueur le 1er mars 2022.","Regroupe les lois statutaires (83-634, 84-53…), pour l'essentiel à droit constant."]},
+
+{id:'X1',c:'X',q:"Pourquoi vous recruter vous plutôt qu'un autre candidat ?",a:["Trois arguments : compétences, motivation précise, valeur ajoutée.","Appuyer sur des faits, ne pas se comparer aux autres.","Humilité et engagement."]},
+{id:'X2',c:'X',q:"Vous n'avez jamais travaillé en collectivité : comment allez-vous vous adapter ?",a:["Le reconnaître sans se dévaloriser.","Formation d'intégration CNFPT, tutorat, immersion, curiosité institutionnelle.","Un exemple d'adaptation réussie dans ton parcours."]},
+{id:'X3',c:'X',q:"Avez-vous des questions à nous poser ?",a:["Une ou deux questions préparées : organisation de l'équipe, projets en cours, soutien aux psychologues (supervision, formation).","Pas de question sur la rémunération ou les congés."]},
+{id:'X4',c:'X',q:"En une minute : pourquoi devrait-on vous choisir ?",a:["Trois phrases : ce que je sais faire, ce qui me motive, ce que j'apporte ici.","S'entraîner au chrono, à voix haute."]},
+
+{id:'C11',c:'C',q:"Qu'est-ce que le principe de subsidiarité ?",a:["La décision doit être prise au niveau le plus proche du citoyen qui peut l'exercer efficacement.","Inscrit à l'article 72 de la Constitution : les collectivités ont vocation à décider pour les compétences qui peuvent le mieux être exercées à leur échelon.","Exemple : l'action sociale de proximité."]},
+{id:'C12',c:'C',q:"Qu'est-ce que la clause générale de compétence ?",a:["Pouvoir d'intervenir sur toute affaire d'intérêt local, sans texte précis.","Conservée par les communes ; supprimée pour départements et régions par la loi NOTRe (2015).","Ces deux niveaux ont des compétences attribuées par la loi, avec quelques compétences partagées (culture, sport, tourisme…)."]},
+{id:'C13',c:'C',q:"Qu'est-ce qu'une intercommunalité et pourquoi s'est-elle développée ?",a:["Groupement de communes qui exercent ensemble des compétences transférées.","Mutualiser les moyens, atteindre une taille critique, mieux planifier un territoire.","Quatre formes d'EPCI à fiscalité propre : métropole, communauté urbaine, communauté d'agglomération, communauté de communes.","La loi NOTRe a relevé le seuil minimal à 15 000 habitants (avec dérogations)."]},
+{id:'C14',c:'C',q:"Qu'est-ce que la métropole de Lyon ?",a:["Une collectivité à statut particulier, créée en 2015.","Elle exerce sur son territoire les compétences d'une métropole et celles du département.","À distinguer des autres métropoles, qui sont des EPCI."]},
+{id:'C15',c:'C',q:"Quel est le rôle du préfet vis-à-vis des collectivités ?",a:["Représentant de l'État dans le département (ou la région pour le préfet de région).","Contrôle de légalité des actes, contrôle budgétaire avec la chambre régionale des comptes.","Ordre public, sécurité civile, coordination des services de l'État.","Dialogue et accompagnement, pas de tutelle."]},
+{id:'C16',c:'C',q:"Quelle différence entre décentralisation et déconcentration ?",a:["Décentralisation : transfert de compétences de l'État à des collectivités élues et autonomes.","Déconcentration : l'État confie des pouvoirs à ses propres services territoriaux (préfets, rectorats, agences régionales de santé).","L'un transfère la compétence, l'autre rapproche l'administration de l'État."]},
+{id:'C17',c:'C',q:"Qu'est-ce qu'une commune nouvelle ?",a:["Fusion de plusieurs communes en une seule collectivité.","But : mutualiser, atteindre une taille critique, garder une proximité par des communes déléguées.","Régime issu des lois de 2010 et surtout du 16 mars 2015."]},
+{id:'C18',c:'C',q:"Quels sont les rôles respectifs du conseil municipal et du maire ?",a:["Conseil : délibère sur les affaires de la commune (budget, urbanisme, création de services).","Maire : exécutif, représente la commune, dirige les services et gère le personnel, exerce des pouvoirs de police, officier d'état civil.","Le conseil peut lui déléguer une partie de ses pouvoirs ; les adjoints reçoivent des délégations du maire."]},
+{id:'C19',c:'C',q:"Quel est le rôle du directeur général des services (DGS) ?",a:["Emploi fonctionnel : dirige l'ensemble des services sous l'autorité de l'exécutif.","Charnière entre les élus et l'administration.","Garantit la mise en œuvre des décisions et la cohérence de l'organisation."]},
+{id:'C20',c:'C',q:"Comment un agent doit-il se positionner face à un élu ?",a:["Les élus ont la légitimité démocratique et fixent les orientations ; l'agent apporte son expertise et met en œuvre.","Loyauté et neutralité, mais devoir de conseil et d'alerte sur les risques juridiques.","Passer par la voie hiérarchique ; ne jamais faire de politique dans le service ; égalité de traitement des usagers."]},
+{id:'C21',c:'C',q:"Quels sont les modes de gestion d'un service public local ?",a:["Gestion directe : régie, avec ou sans autonomie financière.","Gestion déléguée : délégation de service public ou concession.","Établissements publics (CCAS, caisse des écoles) et associations partenaires, financées par subventions ou marchés."]},
+{id:'C22',c:'C',q:"Que savez-vous des CCAS ?",a:["Établissement public communal d'action sociale, obligatoire à partir de 1 500 habitants.","Anime la prévention et le développement social : aides facultatives, domiciliation, instruction de dossiers d'aide sociale légale.","Présidé par le maire ; conseil d'administration mêlant élus et personnes nommées (associations). Version intercommunale : CIAS."]},
+{id:'C23',c:'C',q:"Comment les habitants peuvent-ils participer à la vie locale ?",a:["Consultations, référendum local décisionnel, droit de pétition.","Conseils de quartier (obligatoires dans les communes de plus de 80 000 habitants), budgets participatifs, conseils de jeunes.","Pour un psychologue : prendre en compte la parole des usagers et des enfants dans les projets."]},
+{id:'C24',c:'C',q:"Quelles sont les compétences de la région ?",a:["Développement économique, formation professionnelle et apprentissage, lycées, transports régionaux, aménagement du territoire.","Pas de compétence sociale directe.","Intérêt possible : formation, insertion, santé au travail dans les lycées."]},
+{id:'C25',c:'C',q:"Quel rôle la commune joue-t-elle dans la prévention et la protection de l'enfance ?",a:["Prévention de proximité : petite enfance, scolaire, périscolaire, CCAS, dispositifs de réussite éducative.","Coordination locale avec les partenaires (prévention de la délinquance, santé).","La responsabilité de la protection de l'enfance (ASE) reste au département."]},
+
+{id:'S1',c:'S',q:"Quelles sont les trois fonctions publiques ?",a:["Fonction publique de l'État, territoriale, hospitalière.","FPT : employeurs = communes, départements, régions, EPCI, établissements publics locaux.","Des règles communes (droits et obligations) et des statuts particuliers."]},
+{id:'S2',c:'S',q:"Qu'est-ce qu'un cadre d'emplois ? Quelle différence avec un corps ?",a:["Cadre d'emplois : ensemble de grades relevant de la même mission (FPT) ; corps dans la FPE.","Catégories A, B, C ; filières (administrative, technique, médico-sociale, culturelle, animation…).","Psychologue territorial : catégorie A, filière médico-sociale."]},
+{id:'S3',c:'S',q:"Comment accède-t-on à la fonction publique territoriale ?",a:["Concours (ici sur titres avec épreuve), inscription sur liste d'aptitude, puis recrutement par une collectivité.","Stage en principe d'un an, puis titularisation.","Autres voies : mutation, détachement, contrat (sous conditions)."]},
+{id:'S4',c:'S',q:"Que se passe-t-il pendant la période de stage ?",a:["L'agent est nommé stagiaire, suit la formation d'intégration (CNFPT) et est évalué.","Issue : titularisation, prolongation du stage ou fin de fonctions.","Durée variable selon le cadre d'emplois, en principe un an."]},
+{id:'S5',c:'S',q:"Que savez-vous de la rémunération d'un fonctionnaire territorial ?",a:["Traitement indiciaire (indice × valeur du point), indemnité de résidence, supplément familial, régime indemnitaire.","Avancement d'échelon et de grade ; rémunération après service fait.","Ne pas entrer dans les chiffres en entretien sauf si on vous les demande."]},
+{id:'S6',c:'S',q:"Quelle différence entre un fonctionnaire et un agent contractuel ?",a:["Fonctionnaire : titulaire d'un grade, situation statutaire, carrière.","Contractuel : contrat de droit public, CDD ou CDI, cas de recours définis (besoin permanent, accroissement d'activité…).","La loi du 6 août 2019 a élargi le recours au contrat."]},
+{id:'S7',c:'S',q:"Quels droits à la formation a un agent territorial ?",a:["Formation d'intégration et de professionnalisation (CNFPT).","Compte personnel de formation (CPF) ; congé de formation professionnelle.","Formations perfectionnement, supervision, analyse des pratiques : utile pour un psychologue."]},
+{id:'S8',c:'S',q:"Quelle est la durée du travail dans la fonction publique territoriale ?",a:["Durée légale de 1 607 heures par an (35 heures par semaine en moyenne).","Temps partiel, temps non complet, télétravail possibles selon les règles de la collectivité."]},
+{id:'S9',c:'S',q:"Qu'est-ce que la protection fonctionnelle ?",a:["La collectivité protège l'agent contre menaces, violences, injures, diffamation liées à ses fonctions.","Prise en charge possible des frais de défense et réparation du préjudice.","Utile à connaître face à un usager agressif."]},
+{id:'S10',c:'S',q:"Que savez-vous de la discipline dans la fonction publique ?",a:["Quatre groupes de sanctions, de l'avertissement à la révocation.","Conseil de discipline pour les sanctions les plus lourdes.","Une faute disciplinaire peut aussi être pénale ; droits de la défense (accès au dossier, assistance)."]},
+{id:'S11',c:'S',q:"Quelle différence entre devoir de réserve, discrétion professionnelle et secret professionnel ?",a:["Réserve : modération dans l'expression publique des opinions (règle jurisprudentielle).","Discrétion professionnelle : ne pas divulguer les informations connues dans le service.","Secret professionnel : protège les confidences des usagers, sanction pénale (art. 226-13)."]},
+{id:'S12',c:'S',q:"Qu'est-ce qu'un conflit d'intérêts et comment le prévenir ?",a:["Situation où un intérêt privé peut influencer l'exercice impartial des fonctions.","Se déporter, déclarer, demander conseil au référent déontologue.","Cadre : lois de 2013 et 2016 sur la déontologie ; alerte éthique protégée par la loi du 21 mars 2022."]},
+{id:'S13',c:'S',q:"Comment fonctionne le dialogue social dans la FPT ?",a:["Comité social territorial (organisation, conditions de travail), commissions administratives paritaires (carrière), formation spécialisée en santé, sécurité et conditions de travail.","Représentants du personnel élus lors des élections professionnelles, tous les quatre ans.","Le psychologue peut y être associé sur les enjeux de santé au travail."]},
+{id:'S14',c:'S',q:"Que doit faire l'employeur public pour prévenir les risques psychosociaux ?",a:["Obligation de prévention et de protection de la santé des agents.","Document unique d'évaluation des risques (DUERP), médecine de prévention, instances de santé et sécurité.","Facteurs : intensité du travail, exigences émotionnelles, autonomie, rapports sociaux, conflits de valeurs, insécurité de l'emploi."]},
+{id:'S15',c:'S',q:"Que savez-vous de l'égalité professionnelle et de l'emploi des personnes handicapées dans la FPT ?",a:["Obligation d'emploi de 6 % de travailleurs handicapés dans les employeurs de 20 agents ou plus ; FIPHFP pour financer l'insertion.","Dispositif de signalement des violences et du harcèlement obligatoire depuis 2020.","Plans d'égalité professionnelle pour les plus grandes collectivités."]},
+{id:'S16',c:'S',q:"Quel est le rôle du centre de gestion et du CNFPT ?",a:["Centre de gestion : établissement public local ; concours, listes d'aptitude, instances paritaires, médecine préventive, conseil statutaire.","CNFPT : établissement public national chargé de la formation, financé par une cotisation des collectivités.","Les collectivités de moins de 350 fonctionnaires sont affiliées au centre de gestion."]},
+{id:'S17',c:'S',q:"Qui crée les emplois et qui nomme les agents dans une collectivité ?",a:["L'assemblée délibérante crée les emplois.","L'autorité territoriale (maire, président) nomme et gère les agents.","D'où l'importance de comprendre la chaîne de décision."]},
+
+{id:'F1',c:'F',q:"Comment fonctionne le budget d'une collectivité ?",a:["Budget primitif voté avant le 15 avril (30 avril l'année de renouvellement des assemblées).","Débat d'orientation budgétaire dans les deux mois qui précèdent (communes de plus de 3 500 habitants, départements, régions).","Décisions modificatives en cours d'année ; compte administratif voté avant le 30 juin de l'année suivante, remplacé par le compte financier unique (CFU, généralisation prévue à partir des comptes 2026 : à vérifier).","Équilibre réel, sections de fonctionnement et d'investissement."]},
+{id:'F2',c:'F',q:"D'où viennent les ressources des collectivités ?",a:["Fiscalité locale (taxes foncières, cotisation foncière des entreprises), fractions de TVA nationale, droits de mutation pour les départements.","Dotations de l'État (DGF), subventions, tarifs et redevances.","Emprunt, en principe pour l'investissement."]},
+{id:'F3',c:'F',q:"Qu'est-ce que la DGF et la péréquation ?",a:["DGF : principale dotation de l'État pour participer au fonctionnement des collectivités.","Péréquation : mécanismes qui réduisent les écarts de ressources entre territoires riches et moins riches."]},
+{id:'F4',c:'F',q:"Pourquoi les départements ont-ils peu de marge de manœuvre budgétaire ?",a:["Une grande part de leurs dépenses est obligatoire : RSA, APA, PCH, aide sociale à l'enfance.","Ces dépenses évoluent avec le vieillissement, les besoins de protection de l'enfance et les prix.","Les recettes (droits de mutation, TVA) sont sensibles à la conjoncture."]},
+{id:'F5',c:'F',q:"Comment fonctionne un marché public ?",a:["Achat de travaux, fournitures ou services par une collectivité, encadré par le code de la commande publique.","Principes : liberté d'accès, égalité de traitement, transparence des procédures.","Exemples pour un psychologue : prestations de supervision, formations extérieures."]},
+{id:'F6',c:'F',q:"Qu'est-ce qu'évaluer une politique publique ?",a:["Mesurer pertinence, cohérence, efficacité, efficience et impact.","Indicateurs quantitatifs et qualitatifs, avant (ex ante) et après (ex post).","Associer les usagers ; lien avec ton rapport d'activité."]},
+{id:'F7',c:'F',q:"Qu'est-ce qu'un projet de service ?",a:["Document qui fixe les objectifs, les actions et les moyens d'un service pour plusieurs années.","Élaboré avec les équipes et les partenaires.","Le psychologue y contribue par sa mission (projets de service des départements et communes)."]},
+
+{id:'G1',c:'G',q:"Comment gérez-vous le stress et la charge de travail ?",a:["Organisation : priorités, planning, limites claires.","Ressources : équipe, supervision, analyse des pratiques.","Un exemple concret. Pas de réponse du type « je ne stresse jamais »."]},
+{id:'G2',c:'G',q:"Racontez un conflit au travail et la façon dont vous l'avez géré.",a:["Contexte, positions de chacun, ce que tu as fait (écoute, reformulation, tiers).","Résultat et enseignement.","Ne pas dénigrer une personne ; rester factuelle."]},
+{id:'G3',c:'G',q:"Comment réagissez-vous à une critique de votre hiérarchie ?",a:["Écouter, reformuler, demander des exemples.","Distinguer l'information utile de l'émotion.","Exemple d'un ajustement fait suite à un retour."]},
+{id:'G4',c:'G',q:"Que représente pour vous l'esprit d'équipe ? Donnez un exemple.",a:["Partage d'informations, entraide, respect des compétences.","Un exemple où le collectif a donné un meilleur résultat que le travail isolé."]},
+{id:'G5',c:'G',q:"Plusieurs urgences arrivent en même temps : comment priorisez-vous ?",a:["Évaluer le danger pour les personnes en premier.","Déléguer ou orienter ce qui peut l'être, informer la hiérarchie.","Tracer, puis revenir sur le reste dans l'ordre."]},
+{id:'G6',c:'G',q:"Un collègue enfreint une règle déontologique. Que faites-vous ?",a:["Dialogue direct d'abord, de manière factuelle.","Si cela persiste ou si c'est grave : hiérarchie, référent déontologue.","Priorité à la protection de l'usager."]},
+{id:'G7',c:'G',q:"Un élu vous demande de faire passer en priorité une connaissance. Que faites-vous ?",a:["Égalité de traitement et probité.","Refuser avec pédagogie, expliquer les règles.","Informer la hiérarchie : risque de conflit d'intérêts."]},
+{id:'G8',c:'G',q:"Un usager est agressif à l'accueil. Que faites-vous ?",a:["Rester calme, désamorcer, reformuler, poser des limites claires.","Se protéger : alerter un collègue, ne pas rester seule.","Faire un signalement interne, protection fonctionnelle possible, débrief en équipe."]},
+{id:'G9',c:'G',q:"Quelle est votre vision du service public ?",a:["Égalité, continuité, adaptabilité, neutralité.","Accessibilité pour tous les publics, exemplarité.","Un exemple de ce que cela change dans ta pratique."]},
+{id:'G10',c:'G',q:"Que faites-vous quand vous ne savez pas répondre à une question ?",a:["Le dire simplement.","Montrer ton raisonnement et tes ressources : textes, collègues, supervision.","Le jury évalue la posture autant que la réponse."]},
+{id:'G11',c:'G',q:"Comment travailler avec un supérieur qui n'est pas psychologue ?",a:["Clarifier les rôles : hiérarchie administrative, autonomie technique du psychologue.","Expliquer ses missions et son cadre déontologique avec pédagogie.","Points réguliers, objectifs partagés."]},
+{id:'G12',c:'G',q:"Comment continuez-vous à vous former ?",a:["Formations (CNFPT, universités), supervision, analyse des pratiques.","Lectures, colloques, réseaux de psychologues.","Un exemple récent."]},
+{id:'G13',c:'G',q:"Un collègue est en burn-out. Que faites-vous ?",a:["Écouter sans jouer le rôle de soignant, l'encourager à consulter.","Alerter la hiérarchie ou la médecine de prévention, avec son accord si possible.","Se préserver soi-même et protéger l'équipe."]},
+{id:'G14',c:'G',q:"Quelle erreur professionnelle vous a le plus appris ?",a:["Une vraie erreur, sans gravité pour autrui.","Ce que tu as analysé et le changement concret depuis.","Ne pas rejeter la faute sur un tiers."]},
+{id:'G15',c:'G',q:"Comment prenez-vous une décision difficile ?",a:["Recueillir les faits, vérifier le cadre légal et déontologique.","Consulter, peser l'intérêt de la personne concernée.","Décider, expliquer, assumer et tracer."]},
+
+{id:'A1',c:'A',q:"Que savez-vous de la situation financière des départements ?",a:["Les dépenses sociales représentent environ 70 % des dépenses de fonctionnement (presse spécialisée, 2025-2026).","Hausse de l'aide sociale à l'enfance : environ 11,7 Md€ en 2024, +6,7 % (DREES).","Départements de France alerte sur une majorité de départements en difficulté ; la loi de finances 2026 prévoit un effort demandé aux collectivités et un fonds de sauvegarde.","Conséquence : arbitrages, intérêt de la prévention. À vérifier sur ton département."]},
+{id:'A2',c:'A',q:"Pourquoi dit-on que la protection de l'enfance est en tension ?",a:["Hausse des besoins, difficultés de recrutement, saturation de l'offre d'accueil.","Charge financière pour les départements, avec une contribution de l'État limitée selon Départements de France.","Texte de référence récent : loi du 7 février 2022.","Réponses : prévention, soutien à la parentalité, qualité de l'accueil. À actualiser."]},
+{id:'A3',c:'A',q:"Que savez-vous de la santé mentale comme grande cause nationale ?",a:["Grande cause nationale 2025, prolongée en 2026, avec un accent sur les jeunes.","Rapport de février 2026 sur le repérage précoce : les troubles psychiques sont la première cause de morbidité et de handicap chez les 15-25 ans.","Rôle des territoires : projets territoriaux de santé mentale (PTSM), actions locales avec les collectivités.","Annoncé en juin 2026 : référent santé mentale dans les écoles du premier degré."]},
+{id:'A4',c:'A',q:"Quels sont les grands enjeux de la fonction publique territoriale aujourd'hui ?",a:["Attractivité et rémunération, recrutement difficile, qualité de vie au travail.","Simplification des normes : décret du 27 juillet 2026.","Réforme de la haute fonction publique territoriale : décrets du 12 juin 2026.","À actualiser avec les sources du centre de gestion et du CNFPT."]},
+{id:'A5',c:'A',q:"Quelles conséquences ont eu les élections municipales de mars 2026 ?",a:["Nouveaux exécutifs et nouvelles équipes pour un mandat de six ans, donc des projets de mandat à connaître.","Pour ta collectivité cible : majorité, priorités, projets sociaux annoncés.","Se renseigner sur la page de la collectivité."]},
+{id:'A6',c:'A',q:"Vieillissement et autonomie : quels enjeux pour les départements ?",a:["Le « mur du vieillissement » évoqué par Départements de France.","Un rapport relayé en novembre 2026 projette des dépenses sociales de 71 Md€ en 2040 contre 45 Md€ en 2025.","APA, PCH, adaptation des métiers, prévention de la perte d'autonomie."]},
+{id:'A7',c:'A',q:"Comment suivez-vous l'actualité des collectivités ?",a:["Sources : Maire-info, Banque des Territoires, La Gazette, sites du département et du CNFPT, DREES.","Documents du territoire visé : rapport d'orientations budgétaires, schéma enfance-famille, rapport d'activité.","Un rituel : 15 minutes par jour, une fiche de synthèse."]},
+{id:'B1',c:'F',q:"Qu'est-ce que l'intérêt général ?",a:["Ce qui dépasse la somme des intérêts particuliers : finalité de l'action publique.","Défini par la loi et les élus, contrôlé par le juge.","Il justifie les prérogatives de l'administration (réquisition, expropriation…)."]},
+{id:'B2',c:'F',q:"Qu'est-ce qu'un service public ?",a:["Une activité d'intérêt général assurée ou contrôlée par une personne publique.","Critères : mission d'intérêt général, rattachement à une personne publique, prérogatives ou régime spécifique.","Exemples : protection de l'enfance, transports, eau, état civil."]},
+{id:'B3',c:'F',q:"Expliquez le principe de laïcité.",a:["Loi du 9 décembre 1905 : liberté de conscience, séparation des Églises et de l'État, aucun culte reconnu ni subventionné.","Article 1er de la Constitution : République laïque.","Neutralité stricte des agents ; liberté religieuse des usagers dans les limites de l'ordre public et du bon fonctionnement du service.","Loi du 24 août 2021 : neutralité étendue aux organismes délégataires, référents laïcité."]},
+{id:'B4',c:'F',q:"Quelles sont les formes de délégation de service public ?",a:["Contrat par lequel une collectivité confie la gestion d'un service à un opérateur rémunéré substantiellement par l'exploitation.","Formes classiques : concession (l'opérateur investit), affermage (la collectivité investit), régie intéressée.","Encadrées par le code de la commande publique (concessions)."]},
+{id:'B5',c:'F',q:"Quelles sont les catégories de services publics ?",a:["SPA (service public administratif) : financé surtout par l'impôt, droit public. Ex. aide sociale.","SPIC (industriel et commercial) : financé par les usagers, proche du privé. Ex. eau, transports.","Services obligatoires et facultatifs selon les textes."]},
+{id:'B6',c:'F',q:"Quels sont les grands principes de la fonction publique ?",a:["Égal accès aux emplois publics (article 6 de la Déclaration de 1789), en principe par concours.","Carrière, séparation du grade et de l'emploi.","Droits et obligations, neutralité, dialogue social."]},
+{id:'B7',c:'C',q:"Qu'est-ce qu'une collectivité territoriale ?",a:["Personne morale de droit public, distincte de l'État, avec un territoire, des compétences propres et des élus.","Liste à l'article 72 de la Constitution : communes, départements, régions, collectivités à statut particulier et d'outre-mer.","Les EPCI n'en sont pas."]},
+{id:'B8',c:'C',q:"Qu'est-ce qu'une collectivité « chef de file » ?",a:["Collectivité chargée d'organiser l'action commune de plusieurs collectivités sur une compétence partagée.","Exemples : département pour l'action sociale, région pour le développement économique.","Elle coordonne sans exercer de tutelle (article 72)."]},
+{id:'B9',c:'C',q:"Expliquez le principe de libre administration.",a:["Article 72 : les collectivités s'administrent librement par des conseils élus.","Elles disposent d'un pouvoir réglementaire et de ressources propres.","Limites : dans les conditions prévues par la loi, sous le contrôle du préfet."]},
+{id:'B10',c:'C',q:"Comment sont désignés les conseillers communautaires ?",a:["Communes de 1 000 habitants et plus : élus en même temps que les conseillers municipaux, par fléchage sur le bulletin.","Communes plus petites : désignés dans l'ordre du tableau (maire, adjoints…).","Règles à vérifier pour 2026 après la réforme du scrutin des petites communes."]},
+{id:'B11',c:'C',q:"Qu'est-ce que le contrôle de légalité ?",a:["Contrôle a posteriori des actes des collectivités par le préfet.","Certains actes doivent lui être transmis pour être exécutoires.","S'il les juge illégaux : recours gracieux, puis déféré au tribunal administratif (délai de deux mois)."]},
+{id:'B12',c:'C',q:"Quels sont les modes de scrutin aux élections municipales ?",a:["Scrutin de liste à deux tours, avec prime majoritaire de la moitié des sièges à la liste arrivée en tête.","Listes paritaires alternées femme-homme.","Depuis 2026, la loi étend le scrutin de liste paritaire aux communes de moins de 1 000 habitants (à vérifier)."]},
+{id:'B13',c:'C',q:"Comment sont élus les conseillers départementaux ?",a:["Scrutin binominal majoritaire à deux tours, par canton : un binôme femme-homme.","Mandat de six ans ; prochaines élections prévues en 2028 (à vérifier).","Le conseil élit ensuite son président."]},
+{id:'B14',c:'C',q:"Quels sont les grands axes de la loi NOTRe (7 août 2015) ?",a:["Suppression de la clause générale de compétence des départements et régions.","Renforcement des régions (économie, schémas régionaux) et de l'intercommunalité (seuil de 15 000 habitants).","Transferts de compétences : transports, collèges et routes restent au département."]},
+{id:'B15',c:'C',q:"Qu'est-ce qu'une communauté de communes ?",a:["EPCI à fiscalité propre, en général rural.","Compétences obligatoires : aménagement de l'espace, développement économique, déchets, GEMAPI, accueil des gens du voyage…","Des compétences optionnelles ou facultatives s'y ajoutent."]},
+{id:'B16',c:'C',q:"Quelles compétences obligatoires a une communauté d'agglomération ?",a:["EPCI d'au moins 50 000 habitants autour d'une ville-centre de 15 000 habitants (seuils à vérifier).","Développement économique, aménagement (dont mobilités), équilibre social de l'habitat, politique de la ville, GEMAPI, déchets, eau et assainissement."]},
+{id:'B17',c:'C',q:"L'état civil est-il un service décentralisé ou déconcentré ?",a:["Le maire tient l'état civil en tant qu'agent de l'État, sous le contrôle du procureur.","C'est le « dédoublement fonctionnel » : une autorité décentralisée exerce une mission de l'État.","Idem pour les élections, le recensement de la population."]},
+{id:'B18',c:'C',q:"Quelle différence entre un arrêté, une délibération et une décision du maire ?",a:["Délibération : acte du conseil municipal.","Arrêté : acte de l'exécutif (police, personnel, organisation).","Décision du maire : acte pris par délégation du conseil (article L.2122-22 du CGCT), avec compte rendu au conseil."]},
+{id:'B19',c:'C',q:"Une collectivité peut-elle être mise sous tutelle ?",a:["Pas de tutelle : libre administration.","Mais le préfet peut se substituer : budget non voté ou en déséquilibre, dépense obligatoire non inscrite (avec la chambre régionale des comptes).","Dissolution d'un conseil possible par décret en Conseil des ministres dans des cas graves."]},
+{id:'B20',c:'C',q:"Que savez-vous de la métropole du Grand Paris ?",a:["EPCI à statut particulier créé en 2016, regroupant Paris et les communes de la petite couronne.","Organisée en établissements publics territoriaux (EPT).","Compétences : aménagement, économie, habitat, environnement."]},
+{id:'B21',c:'C',q:"Qu'est-ce que la conférence territoriale de l'action publique (CTAP) ?",a:["Instance régionale créée par la loi MAPTAM (2014).","Réunit région, départements, intercommunalités et communes pour coordonner l'exercice des compétences partagées.","Présidée par le président du conseil régional."]},
+{id:'B22',c:'C',q:"Quelles règles une collectivité doit-elle respecter pour subventionner une association ?",a:["Intérêt public local, délibération de l'assemblée.","Convention obligatoire au-delà de 23 000 € par an ; compte rendu de l'usage des fonds.","Contrat d'engagement républicain signé par l'association (loi de 2021). Pas de subvention à un culte."]},
+{id:'B23',c:'C',q:"Une commune peut-elle créer une boulangerie communale ?",a:["Oui, sous conditions : intérêt public local et carence ou insuffisance de l'initiative privée (jurisprudence administrative).","En pratique : achat des murs, location à un artisan, ou régie.","Exemple d'intervention économique d'une petite commune pour maintenir un service."]},
+{id:'B24',c:'C',q:"Qu'est-ce qu'un emploi fonctionnel ?",a:["Emploi de direction (DGS, DGA, DGST) dans les collectivités d'une certaine taille.","Pourvu par détachement ou contrat, avec une relation de confiance avec l'exécutif.","Fin possible (décharge de fonctions), pas dans les six mois suivant l'élection."]},
+{id:'B25',c:'C',q:"Quels outils d'urbanisme réglementaire le maire a-t-il ?",a:["Plan local d'urbanisme (PLU ou PLUi intercommunal), carte communale, à défaut règlement national d'urbanisme.","Autorisations : permis de construire, d'aménager, déclaration préalable.","Droit de préemption ; cohérence avec le SCOT."]},
+{id:'B26',c:'C',q:"Qu'est-ce que le SCOT ?",a:["Schéma de cohérence territoriale : document de planification à l'échelle d'un bassin de vie.","Fixe les grandes orientations (habitat, mobilités, économie, environnement).","Les PLU doivent être compatibles avec lui."]},
+{id:'B27',c:'C',q:"Quels sont les outils de la démocratie participative locale ?",a:["Référendum local décisionnel, consultation, droit de pétition.","Conseils de quartier (obligatoires au-delà de 80 000 habitants), conseils citoyens en politique de la ville.","Budgets participatifs, concertations, conseils de jeunes."]},
+{id:'B28',c:'C',q:"Qu'est-ce qu'un plan communal de sauvegarde (PCS) ?",a:["Organise la réponse de la commune en cas de crise (inondation, canicule…) : alerte, hébergement, soutien.","Obligatoire pour les communes exposées à certains risques ; loi Matras (2021) l'a étendu et a créé un plan intercommunal.","Le psychologue peut intervenir dans le soutien psychologique post-crise."]},
+
+{id:'B30',c:'F',q:"Quels sont les documents budgétaires d'une collectivité ?",a:["Rapport ou débat d'orientation budgétaire, budget primitif, budget supplémentaire, décisions modificatives.","Compte administratif et compte de gestion, remplacés par le compte financier unique (CFU).","Budgets annexes pour certains services."]},
+{id:'B31',c:'F',q:"Quels sont les grands principes budgétaires ?",a:["Annualité, unité, universalité (pas d'affectation d'une recette à une dépense), spécialité des crédits, équilibre réel, sincérité.","L'équilibre réel impose notamment de ne pas financer le remboursement de la dette par l'emprunt."]},
+{id:'B32',c:'F',q:"Expliquez la séparation de l'ordonnateur et du comptable.",a:["L'ordonnateur (maire, président) engage et ordonne les dépenses et les recettes.","Le comptable public (DGFiP) les paie et encaisse, après contrôle de régularité.","But : éviter qu'une même personne décide et manie les fonds."]},
+{id:'B33',c:'F',q:"Comment se déroule l'exécution d'une dépense ?",a:["Engagement, liquidation (service fait, montant), mandatement : phases de l'ordonnateur.","Paiement : phase du comptable, après contrôles.","Délai global de paiement de 30 jours pour les collectivités."]},
+{id:'B34',c:'F',q:"Quelles sont les dépenses obligatoires d'une commune ?",a:["Rémunération des agents, remboursement de la dette, entretien de la voirie communale et des écoles, état civil, contributions obligatoires…","Si elle ne les inscrit pas : inscription d'office par le préfet après avis de la chambre régionale des comptes."]},
+{id:'B35',c:'F',q:"Qu'est-ce que le compte financier unique (CFU) ?",a:["Document qui fusionne le compte administratif (ordonnateur) et le compte de gestion (comptable).","Plus lisible, généralisé à partir des comptes 2026 (à vérifier)."]},
+{id:'B36',c:'F',q:"Qu'est-ce que le Dilico ?",a:["Dispositif de lissage conjoncturel des recettes fiscales des collectivités, créé par la loi de finances 2025.","Un prélèvement sur les ressources de certaines collectivités, reversé ensuite par fractions sur plusieurs années.","Reconduit en 2026 et contesté par les associations d'élus."]},
+{id:'B37',c:'F',q:"Qu'est-ce que le rapport d'orientation budgétaire (ROB) ?",a:["Présenté dans les deux mois avant le vote du budget (communes de 3 500 habitants et plus, départements, régions).","Contenu : orientations, engagements pluriannuels, structure de la dette ; au-delà de 10 000 habitants, informations sur le personnel.","Il donne lieu à un débat, acté par une délibération."]},
+{id:'B38',c:'F',q:"Qu'est-ce qu'un budget annexe ?",a:["Budget distinct du budget principal pour isoler le coût de certains services.","Obligatoire pour les SPIC (eau, assainissement) financés par les usagers.","Permet de calculer un prix juste."]},
+{id:'B39',c:'F',q:"Quelles sont les ressources d'un EPCI à fiscalité propre ?",a:["Fiscalité économique (cotisation foncière des entreprises), fractions de TVA, taxes ménages, taxe GEMAPI.","Dotations de l'État (dotation d'intercommunalité), redevances, emprunt.","Reversements aux communes (attribution de compensation)."]},
+{id:'B40',c:'F',q:"Qu'est-ce que la CET ?",a:["Contribution économique territoriale, impôt local des entreprises depuis 2010.","Deux parts : cotisation foncière des entreprises (CFE) et cotisation sur la valeur ajoutée (CVAE, en cours de suppression).","Elle a remplacé la taxe professionnelle."]},
+{id:'B41',c:'F',q:"Quelles sont les principales recettes du département ?",a:["Fraction de TVA (depuis 2021, en remplacement de la taxe foncière), droits de mutation (DMTO) sur les ventes immobilières.","Dotations de l'État, concours de la CNSA pour l'autonomie.","Des recettes sensibles à la conjoncture, face à des dépenses sociales rigides."]},
+{id:'B42',c:'F',q:"Qu'est-ce que la Cour des comptes ?",a:["Juridiction financière : contrôle l'emploi de l'argent public, certifie les comptes de l'État et de la Sécurité sociale.","Assiste le Parlement et le Gouvernement, évalue les politiques publiques.","Depuis 2023 : juge la responsabilité financière des gestionnaires publics. Les chambres régionales contrôlent les collectivités."]},
+{id:'B43',c:'F',q:"Quels principes respecter dans l'achat public ?",a:["Liberté d'accès, égalité de traitement des candidats, transparence des procédures.","Objectifs : efficacité de la commande et bon usage des deniers publics.","Prise en compte du développement durable (clauses sociales et environnementales)."]},
+{id:'B44',c:'F',q:"Quelles sont les procédures de marchés publics selon les seuils ?",a:["Sous un seuil bas : dispense de publicité et de mise en concurrence (montant à vérifier).","Procédure adaptée (MAPA) sous les seuils européens : la collectivité fixe les modalités.","Procédure formalisée au-dessus (appel d'offres, procédure négociée, dialogue compétitif). Seuils révisés tous les deux ans."]},
+{id:'B45',c:'F',q:"Que fait la commission d'appel d'offres (CAO) ?",a:["Instance d'élus qui choisit le titulaire dans les procédures formalisées des collectivités.","Composée du maire ou président et de membres élus de l'assemblée.","Le comptable public et un représentant de la concurrence peuvent y siéger avec voix consultative."]},
+{id:'B46',c:'F',q:"Qu'est-ce que le délit de favoritisme ?",a:["Procurer à autrui un avantage injustifié en violant les règles de la commande publique (article 432-14 du Code pénal).","Concerne élus et agents ; sanction pénale lourde.","Prévention : traçabilité, mise en concurrence, déport en cas de conflit d'intérêts."]},
+{id:'B47',c:'F',q:"Qu'est-ce qu'un marché de partenariat ?",a:["Contrat global confiant à un opérateur la conception, le financement, la construction et l'entretien d'un équipement.","Ancien « partenariat public-privé ».","Avantage : rapidité ; risque : coût sur le long terme, à évaluer avant."]},
+{id:'B48',c:'F',q:"Qu'entend-on par financements croisés ?",a:["Plusieurs collectivités (et l'État, l'Europe) financent un même projet.","Utile pour de gros équipements, mais complexifie la lisibilité.","Encadré : participation minimale du maître d'ouvrage."]},
+{id:'B49',c:'F',q:"Que savez-vous de l'endettement des collectivités et de la France ?",a:["La dette publique dépasse 110 % du PIB (chiffres à vérifier).","Les collectivités n'y pèsent qu'une faible part et ne peuvent emprunter que pour investir.","Outils : Agence France Locale, Banque des Territoires, obligations vertes."]},
+{id:'B50',c:'F',q:"Qu'est-ce que l'Agence France Locale et Bpifrance ?",a:["Agence France Locale : banque créée et détenue par des collectivités (2013) pour leur prêter.","Bpifrance : banque publique d'investissement (2012), finance les entreprises, en lien avec les régions.","Deux outils différents à ne pas confondre."]},
+{id:'B51',c:'F',q:"Qu'est-ce que le financement participatif pour une collectivité ?",a:["Appel aux habitants pour financer un projet (dons ou prêts via une plateforme).","Renforce l'adhésion locale ; encadré par les règles de la comptabilité publique.","Exemples : patrimoine, équipements culturels."]},
+{id:'B52',c:'F',q:"Que signifie la péréquation verticale et horizontale ?",a:["Verticale : l'État corrige les écarts par ses dotations (DGF).","Horizontale : des collectivités plus riches contribuent à des fonds reversés aux moins riches.","Objectif : égalité entre territoires (article 72-2 de la Constitution)."]},
+
+{id:'B60',c:'E',q:"Expliquez la hiérarchie des normes.",a:["Constitution et bloc de constitutionnalité, puis traités et droit européen, lois et ordonnances, règlements (décrets, arrêtés), actes administratifs.","Chaque norme doit respecter celle qui lui est supérieure.","Contrôles : Conseil constitutionnel, juge administratif."]},
+{id:'B61',c:'E',q:"Quels sont les types d'actes administratifs ?",a:["Actes unilatéraux : réglementaires (portée générale) ou individuels (une personne nommée).","Contrats administratifs.","Ils doivent être motivés dans certains cas, publiés ou notifiés pour être opposables."]},
+{id:'B62',c:'E',q:"Que savez-vous du Conseil constitutionnel ?",a:["Neuf membres nommés pour neuf ans, plus les anciens présidents de la République.","Contrôle la conformité des lois à la Constitution, avant promulgation ou par question prioritaire de constitutionnalité (QPC, depuis 2010).","Juge des élections nationales."]},
+{id:'B63',c:'E',q:"Quel est le rôle du Conseil d'État ?",a:["Conseiller du Gouvernement sur les projets de loi et de décret.","Juge administratif suprême (cassation, certains recours en premier ressort).","Garant du respect du droit par l'administration."]},
+{id:'B64',c:'E',q:"Qu'est-ce qu'un établissement public administratif (EPA) ?",a:["Personne morale de droit public chargée d'une mission de service public administratif.","Principe de spécialité : il n'agit que dans son objet.","Exemples : CCAS, centre de gestion, CNFPT."]},
+{id:'B65',c:'E',q:"Que savez-vous de la procédure des ordonnances ?",a:["Article 38 : le Parlement habilite le Gouvernement à légiférer sur un sujet et un délai précis.","Une loi de ratification lui donne valeur législative.","Exemple : partie législative du Code général de la fonction publique (2021)."]},
+{id:'B66',c:'E',q:"Qu'est-ce que le référendum d'initiative partagée ?",a:["Article 11 de la Constitution : initiative d'un cinquième des parlementaires, soutenue par un dixième des électeurs.","Le RIC (référendum d'initiative citoyenne) n'existe pas en droit français : revendication de 2018-2019."]},
+{id:'B67',c:'E',q:"Qu'est-ce que la motion de censure ?",a:["Article 49 : les députés peuvent renverser le Gouvernement à la majorité absolue.","Dépôt par au moins un dixième des députés.","Exemple : censure du gouvernement Barnier en décembre 2024."]},
+{id:'B68',c:'E',q:"Que savez-vous du Parlement européen ?",a:["Seule institution de l'Union élue au suffrage universel direct, tous les cinq ans (dernières élections : juin 2024).","Vote les lois européennes avec le Conseil et le budget de l'Union.","La France y dispose de 81 députés (à vérifier)."]},
+{id:'B69',c:'E',q:"Quelles élections ont eu lieu récemment, lesquelles sont à venir ?",a:["2024 : européennes (juin), législatives anticipées après dissolution (juin-juillet).","2026 : municipales (mars), sénatoriales (septembre).","2027 : présidentielle et législatives ; 2028 : départementales et régionales (à vérifier)."]},
+{id:'B70',c:'E',q:"Que savez-vous du RGPD ?",a:["Règlement européen en vigueur depuis le 25 mai 2018.","Principes : finalité, minimisation, durée de conservation limitée, sécurité, droits des personnes.","Délégué à la protection des données obligatoire pour les autorités publiques ; contrôle par la CNIL."]},
+{id:'B71',c:'E',q:"Qu'est-ce que l'open data ?",a:["Ouverture des données publiques, réutilisables librement.","Loi pour une République numérique (7 octobre 2016) : obligation pour les collectivités de plus de 3 500 habitants et 50 agents.","Jamais de données personnelles ou sensibles."]},
+{id:'B72',c:'E',q:"Quels sont les axes de la loi de transformation de la fonction publique (6 août 2019) ?",a:["Dialogue social : comités sociaux, compétences des CAP allégées.","Recours élargi au contrat (contrat de projet), rupture conventionnelle.","Lignes directrices de gestion, égalité professionnelle, signalement des violences."]},
+{id:'B73',c:'E',q:"Que prévoit la loi déontologie du 20 avril 2016 ?",a:["Inscrit les obligations de dignité, impartialité, intégrité, probité.","Prévention des conflits d'intérêts, référent déontologue, déclarations pour certains emplois.","Protection des agents lanceurs d'alerte."]},
+{id:'B74',c:'E',q:"Qu'est-ce que la HATVP ?",a:["Haute Autorité pour la transparence de la vie publique, créée en 2013.","Contrôle les déclarations de patrimoine et d'intérêts des élus et hauts responsables.","Tient le registre des représentants d'intérêts (lobbying)."]},
+{id:'B75',c:'E',q:"Que savez-vous de la loi parité dans la fonction publique (19 juillet 2023) ?",a:["Renforce les nominations équilibrées femmes-hommes dans les emplois de direction.","Développe l'index de l'égalité professionnelle dans la fonction publique.","Prolonge la loi Sauvadet de 2012."]},
+{id:'B76',c:'E',q:"Quelles sont les principales mesures en faveur de l'égalité femmes-hommes ?",a:["Loi Sauvadet (2012) : nominations équilibrées dans la fonction publique.","Loi du 4 août 2014 pour l'égalité réelle ; loi Rixain (2021) dans l'entreprise ; loi de 2023 dans la fonction publique.","Plans d'action égalité obligatoires, dispositif de signalement."]},
+{id:'B77',c:'E',q:"Qu'est-ce que la loi ASAP ?",a:["Loi d'accélération et de simplification de l'action publique (7 décembre 2020).","Supprime ou fusionne des commissions consultatives, déconcentre des décisions, simplifie des procédures."]},
+{id:'B78',c:'E',q:"Que savez-vous de la loi ESSOC (10 août 2018) ?",a:["Loi pour un État au service d'une société de confiance.","Droit à l'erreur pour l'usager de bonne foi, droit au contrôle, rescrit.","Vise une administration qui conseille avant de sanctionner."]},
+{id:'B79',c:'E',q:"Quelles évolutions en matière de simplification administrative ?",a:["Dites-le-nous une fois, démarches en ligne, FranceConnect.","Lois ESSOC (2018), ASAP (2020), décret de simplification des normes locales du 27 juillet 2026.","Concertation « Roquelaure de la simplification » avec les élus (2023)."]},
+{id:'B80',c:'E',q:"Que savez-vous de la loi 3DS (21 février 2022) ?",a:["Différenciation : adapter les règles aux territoires.","Décentralisation : routes nationales transférables, logement social (SRU prolongée).","Déconcentration : rôle du préfet renforcé. Simplification : procédures allégées."]},
+{id:'B81',c:'E',q:"Que savez-vous de la loi Engagement et proximité (27 décembre 2019) ?",a:["Revalorise le rôle du maire et le statut de l'élu (formation, indemnités, protection).","Crée la conférence des maires dans les intercommunalités.","Assouplit l'organisation intercommunale."]},
+{id:'B82',c:'E',q:"Que prévoit la loi du 21 mars 2024 sur la sécurité des élus ?",a:["Peines aggravées pour les violences et le harcèlement visant les élus.","Protection fonctionnelle accordée automatiquement aux maires et adjoints victimes.","Accompagnement des élus agressés."]},
+{id:'B83',c:'E',q:"Que savez-vous de la loi confortant le respect des principes de la République (24 août 2021) ?",a:["Neutralité étendue aux organismes chargés d'un service public.","Contrat d'engagement républicain pour les associations subventionnées.","Référents laïcité dans les administrations ; lutte contre les séparatismes."]},
+{id:'B84',c:'E',q:"Que savez-vous de la loi Climat et résilience (22 août 2021) ?",a:["Issue de la Convention citoyenne pour le climat.","Objectif zéro artificialisation nette (ZAN) en 2050, zones à faibles émissions, interdiction progressive de louer les passoires thermiques.","Impact direct sur l'urbanisme local."]},
+{id:'B85',c:'E',q:"Qu'est-ce que le ZAN ?",a:["Zéro artificialisation nette des sols d'ici 2050.","Première étape : diviser par deux la consommation d'espaces naturels sur 2021-2031.","Déclinaison dans les SRADDET, SCOT et PLU ; assouplissements débattus depuis (à vérifier)."]},
+{id:'B86',c:'E',q:"Que savez-vous de l'économie circulaire et de la loi AGEC ?",a:["Réduire, réutiliser, recycler au lieu de produire-consommer-jeter.","Loi anti-gaspillage pour une économie circulaire (10 février 2020).","Collectivités : déchets, achats publics durables, réemploi."]},
+{id:'B87',c:'E',q:"Que savez-vous de l'économie sociale et solidaire ?",a:["Associations, coopératives, mutuelles, fondations, entreprises solidaires.","Loi Hamon du 31 juillet 2014.","Partenaires clés de l'action sociale locale."]},
+{id:'B88',c:'E',q:"Que savez-vous du plan national d'adaptation au changement climatique (PNACC-3) ?",a:["Troisième plan présenté en 2025.","Retient une trajectoire de réchauffement de référence (+4 °C en France d'ici 2100) pour préparer les territoires.","Enjeux : canicules, inondations, santé, publics vulnérables."]},
+{id:'B89',c:'E',q:"Qu'est-ce que la précarité énergétique ?",a:["Difficulté à disposer de l'énergie nécessaire à ses besoins en raison de ressources faibles ou d'un logement mal isolé (définition de la loi Grenelle II, 2010).","Réponses : chèque énergie, rénovation (MaPrimeRénov'), fonds de solidarité logement du département."]},
+{id:'B90',c:'E',q:"Quelles sont les grandes lignes de la loi ALUR (24 mars 2014) ?",a:["Accès au logement et urbanisme rénové.","Encadrement des loyers, lutte contre l'habitat indigne, transfert du PLU à l'intercommunalité (PLUi).","Lien avec le psychologue : situations de logement et santé mentale."]},
+{id:'B91',c:'E',q:"Que savez-vous de la loi ELAN (23 novembre 2018) ?",a:["Évolution du logement, de l'aménagement et du numérique.","Crée l'opération de revitalisation de territoire (ORT), le bail mobilité.","Mesures sur le logement social et l'habitat indigne."]},
+{id:'B92',c:'E',q:"Qu'est-ce que la politique de la ville ?",a:["Politique en faveur des quartiers prioritaires (QPV).","Loi Lamy (21 février 2014), contrats de ville ; nouvelle génération « Engagements Quartiers 2030 ».","Rénovation urbaine (ANRU), cités éducatives, conseils citoyens."]},
+{id:'B93',c:'E',q:"Que savez-vous du label « cités éducatives » ?",a:["Lancé en 2019 dans les quartiers prioritaires.","Coordonne école, collectivités, associations, parents autour des 0-25 ans.","Terrain possible d'intervention pour un psychologue."]},
+{id:'B94',c:'E',q:"Que savez-vous de l'Agence nationale de la cohésion des territoires (ANCT) ?",a:["Créée en 2020 pour accompagner les projets des territoires.","Porte des programmes : Action cœur de ville, Petites villes de demain, Villages d'avenir, France services.","Interlocuteur : le préfet, délégué territorial."]},
+{id:'B95',c:'E',q:"Que sont Action cœur de ville et l'ORT ?",a:["Action cœur de ville (2018) : revitaliser les centres des villes moyennes, prolongé au-delà de 2022.","ORT : outil de la loi ELAN, convention entre État, commune et EPCI pour un projet global de revitalisation."]},
+{id:'B96',c:'E',q:"Que sont les Maisons France services ?",a:["Guichets de proximité réunissant plusieurs services publics (CAF, assurance maladie, France Travail, impôts…).","Créées en 2019, portées par des collectivités, associations ou La Poste.","Accompagnent les démarches, en particulier numériques."]},
+{id:'B97',c:'E',q:"Qu'est-ce que l'illectronisme et comment y répondre ?",a:["Difficulté à utiliser les outils numériques ; touche une part importante de la population (environ 15 % selon l'Insee, à vérifier).","Réponses : conseillers numériques, France services, maintien d'un accueil physique.","Feuille de route France Numérique Ensemble 2023-2027."]},
+{id:'B98',c:'E',q:"Quel rôle des outils numériques dans la relation à l'usager ?",a:["Démarches en ligne, prise de rendez-vous, information.","Risque d'exclusion : garder plusieurs canaux d'accès.","Protéger les données (RGPD) ; ne pas déshumaniser l'accueil."]},
+{id:'B99',c:'E',q:"Quels atouts et risques de l'intelligence artificielle pour les services publics ?",a:["Atouts : gain de temps sur les tâches répétitives, meilleure information des usagers, analyse de données.","Risques : erreurs, biais, confidentialité, perte du lien humain, dépendance.","Cadre : règlement européen sur l'IA (2024), RGPD. Pour un psychologue : jamais de données cliniques dans un outil non sécurisé."]},
+{id:'B100',c:'E',q:"Qu'est-ce que le design de services publics ?",a:["Concevoir les services à partir de l'expérience réelle des usagers.","Observation, prototypes, tests avec les usagers.","Exemple : simplifier un formulaire d'aide sociale."]},
+{id:'B101',c:'E',q:"Qu'est-ce que la méthodologie de projet ?",a:["Diagnostic, objectifs, plan d'action, mise en œuvre, évaluation.","Pilotage : comité de pilotage (décision), comité technique (opérationnel), calendrier, indicateurs.","Associer les partenaires et les usagers."]},
+{id:'B102',c:'E',q:"Que savez-vous de l'accessibilité des établissements recevant du public ?",a:["Loi du 11 février 2005 : obligation d'accessibilité, initialement pour 2015.","Agendas d'accessibilité programmée (Ad'AP) pour étaler les travaux.","Retard encore important ; accessibilité aussi numérique et de l'information."]},
+{id:'B103',c:'E',q:"Que savez-vous de la loi du 8 avril 2024 pour bâtir la société du bien-vieillir ?",a:["Prévention de la perte d'autonomie, lutte contre la maltraitance (instance de recueil des signalements).","Service public départemental de l'autonomie.","Mesures pour les métiers du domicile."]},
+{id:'B104',c:'E',q:"Que savez-vous des déserts médicaux ?",a:["Zones où l'accès aux soins est difficile (manque de médecins, délais).","Actions locales : centres de santé, maisons de santé pluriprofessionnelles, aides à l'installation, télémédecine.","Plan Ma Santé 2022 (2018) : fin du numerus clausus, communautés professionnelles territoriales de santé (CPTS)."]},
+{id:'B105',c:'E',q:"Que savez-vous du Pacte des solidarités 2023-2027 ?",a:["Stratégie de lutte contre la pauvreté qui succède à la stratégie de 2018.","Axes : prévention dès l'enfance, emploi, accès aux droits, transition écologique solidaire.","Contractualisé avec les départements."]},
+{id:'B106',c:'E',q:"Que savez-vous de la loi pour le plein emploi (18 décembre 2023) ?",a:["Crée France Travail (ex-Pôle emploi) et un réseau pour l'emploi avec les départements.","Inscription automatique des allocataires du RSA, accompagnement renforcé avec 15 heures d'activité.","Les départements, financeurs du RSA, sont des acteurs clés."]},
+{id:'B107',c:'E',q:"Comment les communes peuvent-elles agir pour l'emploi ?",a:["Le développement économique relève surtout de la région et des intercommunalités.","Leviers communaux : clauses d'insertion dans les marchés, chantiers d'insertion, soutien aux missions locales, garde d'enfants pour les parents en reprise d'emploi."]},
+{id:'B108',c:'E',q:"Que savez-vous de la réforme des retraites de 2023 ?",a:["Loi du 14 avril 2023 : relèvement progressif de l'âge légal de 62 à 64 ans, fin de certains régimes spéciaux.","S'applique aux fonctionnaires (CNRACL pour les territoriaux).","Suspension votée fin 2025 (à vérifier selon l'actualité)."]},
+{id:'B109',c:'E',q:"Que savez-vous de la loi Matras (25 novembre 2021) ?",a:["Consolide le modèle de sécurité civile et les sapeurs-pompiers.","Crée le plan intercommunal de sauvegarde, élu correspondant incendie et secours.","Lien : soutien psychologique en situation de crise."]},
+{id:'B110',c:'E',q:"Que sont les contrats de relance et de transition écologique (CRTE) ?",a:["Contrats entre l'État et les territoires (intercommunalités) depuis 2021.","Regroupent les financements et les projets autour de la transition écologique.","Exemple de contractualisation État-collectivités."]},
+{id:'B111',c:'E',q:"Qu'est-ce que la GEMAPI ?",a:["Gestion des milieux aquatiques et prévention des inondations.","Compétence obligatoire des intercommunalités depuis 2018.","Peut être financée par une taxe spécifique."]},
+{id:'B112',c:'E',q:"Que savez-vous de la LOM (24 décembre 2019) ?",a:["Loi d'orientation des mobilités : couvrir tout le territoire par une autorité organisatrice de la mobilité.","Forfait mobilités durables, zones à faibles émissions, mobilités partagées.","Enjeu d'accès aux services pour les publics fragiles."]},
+{id:'B113',c:'E',q:"Que savez-vous de la stratégie de lutte contre les dérives sectaires ?",a:["Stratégie nationale 2023 et loi du 10 mai 2024.","Miviludes : observe, alerte, forme.","Lien avec le psychologue : emprise, pratiques de soins non conventionnelles, protection des mineurs."]},
+{id:'B114',c:'E',q:"Que savez-vous de la lutte contre le harcèlement à l'école ?",a:["Délit de harcèlement scolaire depuis la loi du 2 mars 2022.","Programme pHARe généralisé, plan interministériel de 2023.","Rôle des collectivités : périscolaire, prévention, réseaux sociaux."]},
+{id:'B115',c:'E',q:"Que savez-vous du service civique et du SNU ?",a:["Service civique (2010) : engagement volontaire de 16 à 25 ans (30 ans en situation de handicap), 6 à 12 mois, indemnisé.","Service national universel : séjour de cohésion pour les 15-17 ans, avenir incertain (à vérifier).","Les collectivités peuvent accueillir des volontaires."]},
+{id:'B116',c:'E',q:"Que savez-vous de la loi visant la délinquance des mineurs (juin 2025) ?",a:["Texte récent qui renforce la responsabilité des parents et durcit certaines procédures pour les mineurs.","Contenu exact et décisions du Conseil constitutionnel à vérifier avant l'oral.","Lien avec l'ASE et la protection judiciaire de la jeunesse."]},
+{id:'B117',c:'E',q:"Quelles sont les formes de responsabilité de l'administration ?",a:["Responsabilité pour faute : faute de service (l'administration paie) ou faute personnelle détachable (l'agent).","Responsabilité sans faute : risque, rupture d'égalité devant les charges publiques.","S'y ajoutent les responsabilités pénale et financière des agents et élus."]},
+
+{id:'B130',c:'S',q:"Quels sont les modes de recrutement dans la FPT ?",a:["Concours externe, interne, troisième concours, concours sur titres.","Recrutement direct sans concours pour certains emplois de catégorie C.","Contrats, détachement, mutation, voie réservée aux travailleurs handicapés."]},
+{id:'B131',c:'S',q:"Qu'est-ce que l'assistant ou le conseiller de prévention ?",a:["Agent désigné par l'autorité territoriale pour l'assister dans la prévention des risques professionnels.","Assistant : proximité, conseiller : coordination.","Formation obligatoire, lettre de cadrage."]},
+{id:'B132',c:'S',q:"Que savez-vous de la formation d'intégration ?",a:["Formation obligatoire organisée par le CNFPT dans l'année suivant la nomination.","Durée de l'ordre de 10 jours pour les catégories A et B (à vérifier).","Conditionne la titularisation."]},
+{id:'B133',c:'S',q:"Qu'est-ce que le compte personnel d'activité (CPA) ?",a:["Regroupe le compte personnel de formation (CPF) et le compte d'engagement citoyen.","Dans la fonction publique, le CPF est alimenté en heures.","Sert à financer des formations choisies par l'agent."]},
+{id:'B134',c:'S',q:"Que savez-vous du compte épargne-temps ?",a:["Permet d'épargner des jours de congés non pris, au-delà de 20 jours de congés annuels pris.","Plafond de 60 jours ; utilisation en congés, indemnisation ou retraite selon la délibération de la collectivité."]},
+{id:'B135',c:'S',q:"Qu'est-ce qu'un ratio d'avancement ?",a:["Le nombre de promus rapporté au nombre de promouvables à un grade supérieur.","Fixé par l'assemblée délibérante après avis du comité social territorial.","Lié aux lignes directrices de gestion."]},
+{id:'B136',c:'S',q:"Que sont les lignes directrices de gestion (LDG) ?",a:["Document qui fixe la stratégie RH et les critères de promotion et de mobilité.","Créées par la loi du 6 août 2019, arrêtées par l'autorité territoriale après avis du CST.","Rendent les choix plus transparents."]},
+{id:'B137',c:'S',q:"Qu'est-ce que la GPEEC ?",a:["Gestion prévisionnelle des emplois, des effectifs et des compétences.","Anticiper départs, besoins nouveaux, formations.","Exemple : vieillissement des agents, métiers en tension (dont psychologues)."]},
+{id:'B138',c:'S',q:"Expliquez le droit d'alerte et le droit de retrait.",a:["Un agent qui a un motif raisonnable de penser qu'une situation présente un danger grave et imminent alerte l'autorité.","Il peut se retirer sans sanction ni retenue de salaire si le danger est réel.","Inscription au registre spécial ; enquête avec les représentants du personnel."]},
+{id:'B139',c:'S',q:"Que savez-vous du harcèlement moral dans la fonction publique ?",a:["Agissements répétés qui dégradent les conditions de travail et portent atteinte aux droits, à la dignité ou à la santé (article 222-33-2 du Code pénal).","Aucun agent ne peut être sanctionné pour l'avoir subi ou dénoncé.","Leviers : signalement, protection fonctionnelle, médecine de prévention, mesures conservatoires."]},
+{id:'B140',c:'S',q:"Que savez-vous du télétravail dans la fonction publique ?",a:["Accord-cadre du 13 juillet 2021 dans les trois versants.","Volontariat, réversibilité, jusqu'à trois jours par semaine en principe, indemnisation forfaitaire.","Droit à la déconnexion, attention à l'isolement."]},
+{id:'B141',c:'S',q:"Quels changements de rémunération depuis 2022 ?",a:["Revalorisations du point d'indice en 2022 et 2023, points d'indice supplémentaires en 2024.","Mesures pour les bas salaires et certains métiers du social (Ségur, à vérifier).","Débat actuel : tassement des grilles et attractivité."]},
+{id:'B142',c:'S',q:"Qu'est-ce que le CSFPT ?",a:["Conseil supérieur de la fonction publique territoriale : instance nationale paritaire (employeurs et syndicats).","Consulté sur les projets de lois et de décrets concernant la FPT.","Peut s'autosaisir et faire des propositions."]},
+{id:'B143',c:'S',q:"Que signifie le principe d'égal accès aux emplois publics ?",a:["Article 6 de la Déclaration de 1789 : selon les capacités, sans autre distinction que celles des vertus et des talents.","Traduction : le concours, l'interdiction des discriminations.","Aménagements pour les candidats en situation de handicap."]},
+
+{id:'L1',c:'L',q:"Quels sont les différents types de management ?",a:["Directif, persuasif, participatif, délégatif (inspiré de Hersey et Blanchard).","Le bon style dépend de la situation et de l'autonomie de l'agent.","Pour un psychologue : souvent en position d'expertise transversale plutôt qu'hiérarchique."]},
+{id:'L2',c:'L',q:"Deux agents accusent un collègue de vol, sans preuve. Que faites-vous ?",a:["Écouter chaque personne séparément, rester neutre, ne pas accuser.","Recueillir des faits, informer la hiérarchie et les RH.","Présomption d'innocence ; protéger le climat de l'équipe ; plainte possible si faits établis."]},
+{id:'L3',c:'L',q:"Un encadrant doit-il savoir tout faire ?",a:["Non : il doit comprendre les métiers, organiser, décider, faire monter en compétences.","Il s'appuie sur l'expertise de son équipe.","Reconnaître ses limites renforce sa crédibilité."]},
+{id:'L4',c:'L',q:"À quoi sert une fiche de poste ?",a:["Décrit missions, activités, compétences, positionnement et conditions d'exercice.","Outil de recrutement, d'entretien professionnel, de formation et de prévention.","À mettre à jour régulièrement."]},
+{id:'L5',c:'L',q:"Quatre agents sur cinq veulent partir en congé en même temps. Que faites-vous ?",a:["Rappeler la continuité du service public.","Chercher un accord, sinon appliquer des critères objectifs et connus (rotation, charges familiales).","Anticiper avec un planning partagé."]},
+{id:'L6',c:'L',q:"Que signifie travailler en mode projet ?",a:["Organisation temporaire, transversale, autour d'un objectif, d'un calendrier et d'un budget.","Un chef de projet, des instances de pilotage, des livrables.","Intérêt : décloisonner les services."]},
+{id:'L7',c:'L',q:"Comment faites-vous circuler l'information dans un service ?",a:["Réunions régulières courtes, comptes rendus, outils partagés, intranet.","Information descendante, montante et transversale.","Vérifier que l'information est comprise ; respecter la confidentialité."]},
+{id:'L8',c:'L',q:"Qu'est-ce qu'un bon encadrant ?",a:["Il fixe un cap, organise, décide, écoute, reconnaît le travail.","Exemplaire, juste, disponible, capable de dire non.","Il protège la santé de son équipe."]},
+{id:'L9',c:'L',q:"Quels leviers pour motiver vos collaborateurs ?",a:["Sens des missions, reconnaissance, autonomie, formation, perspectives.","Conditions de travail et ambiance d'équipe.","Les leviers financiers sont limités dans le public : d'où l'importance du reste."]},
+{id:'L10',c:'L',q:"En quoi l'encadrant est-il acteur de la santé de ses collaborateurs ?",a:["Il organise le travail, repère les signaux faibles, alerte.","Il participe au document unique et à la prévention des risques psychosociaux.","Il oriente vers la médecine de prévention ou le psychologue du travail."]},
+{id:'L11',c:'L',q:"Comment bien déléguer une mission ?",a:["Choisir la bonne personne, définir objectif, délai, moyens, marges de manœuvre.","Faire des points d'étape, rester responsable du résultat.","Reconnaître le travail accompli."]},
+{id:'L12',c:'L',q:"Quel est le rôle d'un encadrant vis-à-vis de l'élu ?",a:["Conseiller, alerter sur les risques, mettre en œuvre les décisions.","Loyauté, neutralité, pas de positionnement politique.","Respecter la voie hiérarchique (DGS)."]},
+{id:'L13',c:'L',q:"Un agent semble en état d'ébriété au travail. Que faites-vous ?",a:["Priorité à la sécurité : le retirer de son poste, ne pas le laisser conduire.","Faire constater par un témoin, informer la hiérarchie, appeler les secours si besoin.","Ensuite : entretien, médecine de prévention, accompagnement ; éventuelle procédure disciplinaire selon le règlement intérieur."]},
+{id:'L14',c:'L',q:"Un agent a été frappé par un usager. Que faites-vous ?",a:["Mettre l'agent en sécurité, soins, secours si besoin.","Déclarer l'accident de service, l'informer du droit à la protection fonctionnelle et de la possibilité de porter plainte.","Soutien psychologique, débriefing d'équipe, analyse de l'incident pour prévenir."]},
+{id:'L15',c:'L',q:"Un collaborateur se plaint sans cesse. Que faites-vous ?",a:["Entretien individuel pour comprendre le fond.","Distinguer les plaintes fondées (à traiter) de l'attitude (à recadrer).","Proposer des solutions, fixer un cadre, suivre."]},
+{id:'L16',c:'L',q:"Un collaborateur refuse de se former. Que faites-vous ?",a:["Comprendre les raisons (peur, charge, sens).","Rappeler les obligations (formation d'intégration, de professionnalisation).","Proposer une formation adaptée et expliquer l'intérêt pour lui."]},
+{id:'L17',c:'L',q:"Deux collaborateurs se battent devant vous. Comment réagissez-vous ?",a:["Faire cesser, séparer, sécuriser, demander de l'aide si besoin.","Soins éventuels, témoignages, rapport écrit.","Entretiens séparés, information de la hiérarchie, procédure disciplinaire possible, travail sur le conflit."]},
+{id:'L18',c:'L',q:"Comment se passe une procédure disciplinaire du premier groupe ?",a:["Premier groupe : avertissement, blâme, exclusion temporaire jusqu'à 3 jours.","Pas de conseil de discipline, mais droits de la défense : information de l'agent, accès au dossier, assistance.","Décision motivée de l'autorité territoriale."]},
+{id:'L19',c:'L',q:"Un agent arrive toujours en retard. Que faites-vous ?",a:["Entretien pour comprendre (situation personnelle, transport).","Rappeler les règles, chercher un aménagement si légitime.","Suivi ; si cela persiste, procédure graduée."]},
+{id:'L20',c:'L',q:"Un agent a utilisé le véhicule de service pour son déménagement. Que faites-vous ?",a:["Établir les faits, entretien avec l'agent.","Usage personnel d'un bien public : manquement à la probité, risque en cas d'accident.","Rappel des règles, sanction proportionnée, information de la hiérarchie."]},
+{id:'L21',c:'L',q:"Quels sont les facteurs de résistance au changement ?",a:["Peur de l'inconnu, perte de repères ou de compétences, manque d'information, surcharge.","Réponses : expliquer le sens, associer les agents, former, accompagner dans la durée."]},
+{id:'L22',c:'L',q:"Un agent peut-il utiliser Internet à des fins personnelles au travail ?",a:["Un usage raisonnable et ponctuel est généralement toléré.","Charte informatique de la collectivité, sécurité, pas d'atteinte au service.","Abus : possible sanction disciplinaire."]},
+{id:'L23',c:'L',q:"Que signifie pour vous la neutralité bienveillante ?",a:["Notion clinique : accueillir sans juger, sans imposer ses valeurs, avec attention.","Dans le service public, elle rejoint neutralité et égalité de traitement.","Exemple concret de ta pratique."]},
+{id:'L24',c:'L',q:"Qu'est-ce qu'une démarche de qualité de vie au travail (QVT) ?",a:["Agir sur l'organisation, le contenu du travail, les relations, l'équilibre vie pro-vie perso.","Démarche participative avec les agents et les instances.","Le psychologue peut y contribuer (diagnostic, prévention des risques psychosociaux)."]},
+{id:'L25',c:'L',q:"Comment gérer un collaborateur difficile ?",a:["Objectiver les comportements, entretiens réguliers, cadre clair.","Écoute et fermeté ; rechercher les causes (santé, conflit).","Tracer ; s'appuyer sur RH, médecine de prévention."]},
+{id:'L26',c:'L',q:"Votre supérieur vous harcèle moralement. Que faites-vous ?",a:["Noter les faits (dates, témoins), en parler au N+2, aux RH, au médecin de prévention.","Utiliser le dispositif de signalement, demander la protection fonctionnelle.","Ne pas rester isolée : syndicats, psychologue du travail."]},
+{id:'L27',c:'L',q:"Un collaborateur porte un signe religieux ostensible. Que faites-vous ?",a:["L'agent public est soumis à une obligation de neutralité stricte.","Entretien pour rappeler la règle avec pédagogie ; référent laïcité.","Si refus persistant : procédure disciplinaire."]},
+{id:'L28',c:'L',q:"Comment remobiliser un agent démotivé à six mois de la retraite ?",a:["Valoriser son expérience : tutorat, transmission des savoirs.","Adapter ses missions, reconnaître son parcours.","Préparer son départ avec lui."]},
+{id:'L29',c:'L',q:"Qu'est-ce que le mécénat de compétences ?",a:["Une entreprise met gratuitement des salariés à disposition d'une structure d'intérêt général.","Possible au profit des collectivités dans certains cas (expérimentation, à vérifier).","Avantage fiscal pour l'entreprise."]},
+{id:'L30',c:'L',q:"Quels sont les avantages et limites du télétravail ?",a:["Avantages : moins de transports, concentration, équilibre de vie.","Limites : isolement, perte de lien d'équipe, difficultés de management, inégalités entre métiers.","Pour un psychologue : confidentialité des échanges à garantir."]},
+{id:'L31',c:'L',q:"Qu'est-ce que le courage managérial ?",a:["Prendre les décisions difficiles, dire les choses, recadrer, défendre son équipe.","Assumer ses choix devant la hiérarchie et les élus.","Avec respect et équité."]},
+{id:'L32',c:'L',q:"Qu'est-ce qu'un projet d'administration ou de service ?",a:["Projet d'administration : vision et valeurs partagées de la collectivité.","Projet de service : objectifs, organisation et actions d'un service, sur plusieurs années.","Construits avec les agents."]},
+{id:'L33',c:'L',q:"Qu'est-ce que le contrôle de gestion ?",a:["Suivre l'activité, les coûts et les résultats avec des indicateurs et tableaux de bord.","Aide à la décision, pas un contrôle des personnes.","Exemple : coût d'un accompagnement, délais de traitement."]},
+{id:'L34',c:'L',q:"Jusqu'où aller dans la rationalisation des effectifs ?",a:["Limite : la continuité et la qualité du service, la santé des agents.","Outils : GPEEC, mutualisation, réorganisation, numérique.","Associer les agents et le dialogue social."]},
+{id:'L35',c:'L',q:"Qu'est-ce que le management agile ?",a:["Équipes autonomes, cycles courts, ajustements fréquents, écoute des usagers.","Adapté à certains projets, moins à des missions très réglementées.","Suppose confiance et clarté des rôles."]}
+
+];
+
+/* ============ DONNÉES : FICHES ============ */
+const FICHES=[
+{id:'f1',t:"Le concours en bref",h:`<ul>
+<li>Concours <b>sur titres avec épreuve</b> : <b>une seule épreuve, orale</b> (entretien avec le jury). Pas d'écrit.</li>
+<li>Durée : <b>25 minutes dont 10 minutes maximum d'exposé</b> sur la formation et le projet professionnel, puis questions.</li>
+<li>Noté sur 20 : <b>moins de 5 élimine</b> ; il faut au moins <b>10/20</b> pour être admise (le jury peut fixer un seuil plus élevé).</li>
+<li>Le jury apprécie la motivation, l'aptitude à exercer les missions et la capacité à s'intégrer dans l'environnement professionnel territorial.</li>
+<li><b>Fiche individuelle de renseignement</b> remise à l'inscription : <b>non notée</b>. Relis-la avant l'oral pour rester cohérente avec ton exposé.</li>
+<li>Aucun programme réglementaire pour l'épreuve.</li>
+<li>Réussir = inscription sur <b>liste d'aptitude</b>. Ce n'est pas un poste : il faut ensuite être recrutée par une collectivité.</li>
+<li>Textes : décret 93-399 du 18 mars 1993 (concours sur titres), décret 92-853 du 28 août 1992 (statut des psychologues territoriaux).</li></ul>
+<p class="small mut">À vérifier : durée et seuils exacts dans la brochure du centre de gestion de ta session.</p>`},
+{id:'f2',t:"Le psychologue territorial : cadre d'emplois et missions",h:`<ul>
+<li>Cadre d'emplois de <b>catégorie A</b>, filière <b>médico-sociale</b>, deux grades : classe normale et hors classe.</li>
+<li>Missions (décret 92-853) : étudier les rapports entre vie psychique et comportements individuels et collectifs pour favoriser l'<b>autonomie de la personnalité</b> ; contribuer à des actions <b>préventives et curatives</b> ; collaborer aux <b>projets de service</b> des régions, départements et communes, notamment <b>ASE et PMI</b> ; conduire ou participer à des travaux, recherches ou formations.</li>
+<li>Employeurs fréquents : départements (ASE, PMI, MDPH, insertion), communes, CCAS et intercommunalités (petite enfance, action sociale, ressources humaines).</li>
+<li>Terrains : protection de l'enfance, PMI, petite enfance, handicap, personnes âgées, insertion, prévention des risques psychosociaux des agents.</li>
+<li>Place particulière : psychologue dans une administration, avec une commande institutionnelle, un travail d'équipe et une hiérarchie.</li></ul>`},
+{id:'f3',t:"Organisation territoriale",h:`<ul>
+<li>Trois niveaux : <b>communes, départements, régions</b>. S'y ajoutent des collectivités à statut particulier (Paris, métropole de Lyon, Corse, collectivité européenne d'Alsace, certaines collectivités d'outre-mer).</li>
+<li><b>13 régions</b> en métropole depuis 2016 (18 avec l'outre-mer).</li>
+<li><b>EPCI</b> (groupements de communes à fiscalité propre) : métropoles, communautés urbaines, communautés d'agglomération, communautés de communes. Ce ne sont pas des collectivités territoriales mais des groupements.</li>
+<li>Principes (art. 72 de la Constitution) : <b>libre administration</b>, <b>subsidiarité</b>, <b>pas de tutelle</b> d'une collectivité sur une autre.</li>
+<li>Mandats : 6 ans pour les conseillers municipaux, départementaux et régionaux.</li>
+<li><b>CCAS</b> : établissement public communal d'action sociale.</li></ul>`},
+{id:'f4',t:"Décentralisation : repères",h:`<table><tr><th>Date</th><th>Texte</th><th>À retenir</th></tr>
+<tr><td>1982-83</td><td>Lois Defferre</td><td>Acte I : fin de la tutelle a priori du préfet, exécutif confié aux élus.</td></tr>
+<tr><td>2003</td><td>Réforme constitutionnelle (28 mars)</td><td>Acte II : organisation « décentralisée » de la République, droit à l'expérimentation.</td></tr>
+<tr><td>2004</td><td>Loi libertés et responsabilités locales</td><td>Nouveaux transferts de compétences.</td></tr>
+<tr><td>2014</td><td>Loi MAPTAM</td><td>Métropoles, chefs de file.</td></tr>
+<tr><td>2015</td><td>Loi sur les régions (16 janv.) et loi NOTRe (7 août)</td><td>13 régions ; clarification des compétences, fin de la clause générale pour départements et régions.</td></tr>
+<tr><td>2022</td><td>Loi 3DS (21 fév.)</td><td>Différenciation, décentralisation, déconcentration, simplification.</td></tr></table>
+<p class="small mut">Décentralisation (transfert aux élus locaux) ≠ déconcentration (services de l'État dans les territoires).</p>`},
+{id:'f5',t:"Qui fait quoi",h:`<table><tr><th>Niveau</th><th>Compétences principales</th></tr>
+<tr><td>Commune</td><td>État civil, écoles maternelles et élémentaires, urbanisme local, voirie, petite enfance (crèches), action sociale de proximité (CCAS), police municipale.</td></tr>
+<tr><td>Département</td><td><b>Chef de file de l'action sociale</b> : ASE, PMI, personnes âgées (APA), handicap (MDPH, PCH), insertion (RSA). Collèges, routes départementales.</td></tr>
+<tr><td>Région</td><td>Lycées, formation professionnelle et apprentissage, développement économique, transports régionaux, aménagement du territoire.</td></tr>
+<tr><td>EPCI</td><td>Compétences transférées par les communes (déchets, eau, transports, développement économique, parfois petite enfance ou action sociale d'intérêt communautaire).</td></tr></table>
+<p class="small mut">Les répartitions évoluent (loi 3DS, 2022) : vérifier pour le territoire visé.</p>`},
+{id:'f6',t:"Fonctionnement d'une collectivité",h:`<ul>
+<li><b>Délibérant</b> : conseil municipal, départemental, régional (élus au suffrage universel direct). Il vote les délibérations et le budget.</li>
+<li><b>Exécutif</b> : maire, président du département, président de la région, élus par leur assemblée. Il prépare et exécute les décisions.</li>
+<li>Département : élection par binôme femme-homme dans chaque canton.</li>
+<li><b>Administration</b> : dirigée par le directeur général des services (DGS), organisée en directions et services.</li>
+<li><b>Contrôles</b> : de légalité (préfet, qui peut saisir le tribunal administratif par déféré), budgétaire (préfet et chambre régionale des comptes), comptable.</li>
+<li><b>Budget</b> : voté chaque année, en équilibre réel ; deux sections, <b>fonctionnement</b> (dépenses courantes, dont les salaires) et <b>investissement</b>. L'emprunt finance en principe l'investissement.</li>
+<li>Ressources : impôts locaux, dotations de l'État, redevances, emprunt.</li></ul>`},
+{id:'f7',t:"Statut de la fonction publique territoriale",h:`<ul>
+<li>Trois versants : fonction publique d'<b>État</b>, <b>territoriale</b>, <b>hospitalière</b>.</li>
+<li>Textes : loi <b>83-634</b> du 13 juillet 1983 (droits et obligations) ; loi <b>84-53</b> du 26 janvier 1984 (dispositions propres à la FPT). Depuis le <b>1er mars 2022</b>, regroupés dans le <b>Code général de la fonction publique</b>.</li>
+<li>Catégories A, B, C ; <b>cadres d'emplois</b> regroupés en filières.</li>
+<li><b>Séparation du grade et de l'emploi</b> : le grade appartient au fonctionnaire, l'emploi à la collectivité.</li>
+<li>Recrutement : concours, inscription sur liste d'aptitude, recrutement par une collectivité, période de stage (en principe un an) puis titularisation. Les contractuels sont possibles sous conditions (loi du 6 août 2019).</li>
+<li>Acteurs : <b>centres de gestion</b> (organisation de concours pour les collectivités affiliées), <b>CNFPT</b> (formation, dont la formation d'intégration).</li>
+<li>Dialogue social : <b>comités sociaux territoriaux</b> (qui ont remplacé comités techniques et CHSCT), commissions administratives paritaires.</li>
+<li>Depuis 2020, dispositif obligatoire de <b>signalement</b> des violences, discriminations, harcèlement et agissements sexistes.</li></ul>`},
+{id:'f8',t:"Droits, obligations et principes du service public",h:`<ul>
+<li><b>Droits</b> : liberté d'opinion, droit syndical, droit de grève, rémunération après service fait, formation, <b>protection fonctionnelle</b>.</li>
+<li><b>Obligations</b> : dignité, impartialité, intégrité, probité, neutralité, laïcité, secret professionnel, discrétion professionnelle, obéissance hiérarchique, information du public.</li>
+<li><b>Obéissance hiérarchique</b> : sauf ordre manifestement illégal et de nature à compromettre gravement un intérêt public.</li>
+<li><b>Principes du service public</b> : égalité, continuité, adaptabilité (mutabilité).</li>
+<li>Signalement : l'article 40 du Code de procédure pénale oblige tout fonctionnaire à aviser le procureur d'un crime ou d'un délit connu dans l'exercice de ses fonctions. À articuler avec le secret professionnel (voir fiche suivante).</li>
+<li>Cumul d'activités : encadré (autorisation de l'employeur, contrôle déontologique). À vérifier avant d'envisager de garder une activité libérale.</li></ul>`},
+{id:'f9',t:"Déontologie du psychologue et secret professionnel",h:`<ul>
+<li><b>Titre protégé</b> : article 44 de la loi du 25 juillet 1985.</li>
+<li><b>Code de déontologie des psychologues</b> (1996, révisé en 2012). Principes généraux : respect des droits de la personne, compétence, responsabilité, probité, qualité scientifique, respect du but assigné.</li>
+<li><b>Secret professionnel</b> : article 226-13 du Code pénal. Le psychologue n'est pas dispensé du secret parce qu'il est salarié d'une collectivité.</li>
+<li><b>Levée possible</b> : article 226-14 du Code pénal (par exemple sévices sur un mineur ou une personne qui ne peut se protéger).</li>
+<li><b>Secret partagé</b> : strict nécessaire, entre professionnels tenus au secret et concourant à la même mission. En protection de l'enfance : CASF, art. L.226-2-2.</li>
+<li><b>Non-assistance à personne en danger</b> : article 223-6 du Code pénal.</li>
+<li>Un employeur ne peut pas exiger le contenu des entretiens ; il peut recevoir des éléments de synthèse utiles.</li>
+<li>Indépendance technique : l'organisation relève de la hiérarchie, la démarche clinique du psychologue.</li></ul>
+<p class="small mut">À relire dans le texte officiel du code avant l'oral.</p>`},
+{id:'f10',t:"Protection de l'enfance et PMI",h:`<ul>
+<li><b>Département</b> : responsable de l'<b>ASE</b> et de la <b>PMI</b>.</li>
+<li>Circuit : <b>information préoccupante</b> → <b>CRIP</b> (cellule départementale) → évaluation pluridisciplinaire → classement, <b>mesure administrative</b> ou saisine du <b>procureur</b> → <b>juge des enfants</b> → mesure <b>judiciaire</b>.</li>
+<li>Textes : CASF, art. L.226-2-1 (transmission des informations préoccupantes), L.226-3 (recueil par le président du département), L.226-4 (avis au procureur en cas de danger grave et immédiat) ; lois du 5 mars 2007, du 14 mars 2016, du 7 février 2022.</li>
+<li><b>Mesures</b> : AED (administrative, avec accord des parents) ; AEMO (judiciaire, juge des enfants) ; accueil à l'ASE (famille d'accueil, maison d'enfants à caractère social…).</li>
+<li><b>PMI</b> : suivi des femmes enceintes et des enfants de moins de 6 ans, consultations, planification familiale, agrément des assistants maternels, contrôle des modes d'accueil.</li>
+<li>Numéro national enfance en danger : <b>119</b>.</li></ul>`},
+{id:'f11',t:"Autres champs d'intervention",h:`<ul>
+<li><b>Handicap</b> : loi du 11 février 2005 ; MDPH (guichet unique) ; CDAPH (décide des droits : AAH, PCH, RQTH, orientations).</li>
+<li><b>Personnes âgées</b> : APA ; enjeu du vieillissement de la population.</li>
+<li><b>Petite enfance</b> : crèches, relais petite enfance, accompagnement des équipes et de la parentalité.</li>
+<li><b>Insertion</b> : RSA, accompagnement social et professionnel.</li>
+<li><b>Ressources humaines</b> : prévention des risques psychosociaux, souffrance au travail, harcèlement, reclassement, accompagnement des équipes. Orienter vers la médecine de prévention, remonter des constats collectifs sans noms.</li></ul>`},
+{id:'f13',t:"Intercommunalité, préfet et déconcentration",h:`<ul>
+<li><b>EPCI à fiscalité propre</b> : métropoles, communautés urbaines, communautés d'agglomération, communautés de communes. Elles exercent des compétences transférées par les communes.</li>
+<li>Seuil minimal de <b>15 000 habitants</b> fixé par la loi NOTRe (avec dérogations).</li>
+<li><b>Commune nouvelle</b> : fusion de communes (lois de 2010 et 2015).</li>
+<li><b>Métropole de Lyon</b> : collectivité à statut particulier depuis 2015, avec compétences de métropole et de département.</li>
+<li><b>Préfet</b> : représentant de l'État ; contrôle de légalité et budgétaire ; ordre public ; sécurité civile ; coordination des services déconcentrés.</li>
+<li><b>Déconcentration</b> : l'État confie des pouvoirs à ses services dans les territoires (préfectures, rectorats, agences régionales de santé). Elle diffère de la <b>décentralisation</b>.</li>
+<li><b>Clause générale de compétence</b> : gardée par les communes ; supprimée pour départements et régions par la loi NOTRe.</li></ul>`},
+{id:'f14',t:"Finances locales et commande publique",h:`<ul>
+<li><b>Cycle budgétaire</b> : débat d'orientation budgétaire, budget primitif voté avant le 15 avril (30 avril l'année de renouvellement des assemblées), décisions modificatives, compte administratif voté avant le 30 juin de l'année suivante, remplacé par le <b>compte financier unique</b> (fusion avec le compte de gestion, généralisation prévue à partir des comptes 2026 : à vérifier).</li>
+<li><b>Principes</b> : annualité, équilibre réel, deux sections (fonctionnement, investissement).</li>
+<li><b>Ressources</b> : fiscalité locale, fractions de TVA, droits de mutation (départements), dotations de l'État dont la <b>DGF</b>, tarifs, emprunt (en principe pour l'investissement).</li>
+<li><b>Péréquation</b> : réduire les écarts de ressources entre collectivités.</li>
+<li><b>Dépenses sociales des départements</b> : RSA, APA, PCH, ASE, en grande partie obligatoires et peu pilotables.</li>
+<li><b>Contrôles</b> : préfet, chambre régionale des comptes, comptable public.</li>
+<li><b>Commande publique</b> : code de la commande publique ; liberté d'accès, égalité de traitement, transparence.</li>
+<li><b>Évaluation des politiques publiques</b> : pertinence, cohérence, efficacité, efficience, impact.</li></ul>`},
+{id:'f15',t:"Les agents territoriaux : carrière, formation, discipline",h:`<ul>
+<li><b>Recrutement</b> : concours, liste d'aptitude, recrutement par la collectivité ; stage (en principe un an) ; titularisation.</li>
+<li><b>Emplois et nomination</b> : l'assemblée délibérante crée les emplois ; l'autorité territoriale (maire, président) nomme.</li>
+<li><b>Rémunération</b> : traitement indiciaire, indemnité de résidence, supplément familial, régime indemnitaire.</li>
+<li><b>Temps de travail</b> : 1 607 heures par an.</li>
+<li><b>Mobilités</b> : mutation, détachement, mise à disposition, disponibilité.</li>
+<li><b>Formation</b> : formation d'intégration et de professionnalisation (CNFPT), compte personnel de formation.</li>
+<li><b>Discipline</b> : quatre groupes de sanctions, de l'avertissement à la révocation ; conseil de discipline pour les plus lourdes.</li>
+<li><b>Protection fonctionnelle</b> contre menaces, violences, injures, diffamation liées aux fonctions.</li>
+<li><b>Contractuels</b> : CDD ou CDI de droit public, sous conditions (loi du 6 août 2019).</li>
+<li><b>Acteurs</b> : centre de gestion (concours, instances paritaires, médecine préventive), CNFPT (formation, cotisation des collectivités). Collectivités de moins de 350 fonctionnaires : affiliation au centre de gestion.</li></ul>`},
+{id:'f16',t:"Santé au travail, égalité, handicap, alerte",h:`<ul>
+<li><b>Prévention</b> : l'employeur doit prévenir et protéger la santé des agents. Outil clé : <b>DUERP</b> (document unique d'évaluation des risques professionnels).</li>
+<li><b>Risques psychosociaux</b> : intensité du travail, exigences émotionnelles, autonomie, rapports sociaux, conflits de valeurs, insécurité de l'emploi.</li>
+<li><b>Instances</b> : comité social territorial ; formation spécialisée en santé, sécurité et conditions de travail ; médecine de prévention.</li>
+<li><b>Signalement</b> : dispositif obligatoire depuis 2020 pour violences, discriminations, harcèlement et agissements sexistes.</li>
+<li><b>Handicap</b> : obligation d'emploi de 6 % (20 agents ou plus) ; FIPHFP.</li>
+<li><b>Égalité femmes-hommes</b> : plans d'action pour les plus grandes collectivités.</li>
+<li><b>Déontologie</b> : prévention des conflits d'intérêts, référent déontologue ; lanceurs d'alerte protégés (lois de 2016 et du 21 mars 2022).</li>
+<li><b>Réserve, discrétion, secret</b> : trois notions distinctes. Le secret professionnel est sanctionné pénalement.</li></ul>`},
+{id:'f17',t:"Actualité des territoires (état au 19 décembre 2026)",h:`<div class="warnbox">Points issus de la presse spécialisée et de sites officiels consultés en décembre 2026. À actualiser avant l'oral.</div>
+<ul>
+<li><b>Finances des départements</b> : dépenses sociales autour de 70 % des dépenses de fonctionnement ; dépenses d'aide sociale à l'enfance d'environ 11,7 Md€ en 2024 (+6,7 %) selon la DREES ; l'effort demandé aux collectivités est reconduit dans la loi de finances 2026, avec un fonds de sauvegarde pour les départements en difficulté.</li>
+<li><b>Protection de l'enfance</b> : sujet de tension, avec une contribution de l'État jugée faible par Départements de France ; texte récent de référence : loi du 7 février 2022.</li>
+<li><b>Vieillissement</b> : un rapport relayé le 10 novembre 2026 projette des dépenses sociales de 71 Md€ en 2040 contre 45 Md€ en 2025.</li>
+<li><b>Santé mentale</b> : grande cause nationale en 2025, prolongée en 2026 ; rapport de février 2026 sur le repérage précoce chez les jeunes ; bilan interministériel du 2 juin 2026 ; référent santé mentale dans les écoles du premier degré annoncé pour 2026.</li>
+<li><b>FPT</b> : élections municipales de mars 2026 ; décret du 27 juillet 2026 de simplification des normes locales ; réforme de la haute fonction publique territoriale (décrets du 12 juin 2026).</li></ul>
+<h4>Ma veille</h4>
+<ul><li>Maire-info, Banque des Territoires, La Gazette des communes, DREES.</li><li>Pour la collectivité visée : rapport d'orientations budgétaires, schéma enfance-famille, rapport d'activité, organigramme.</li></ul>`},
+{id:'f12',t:"Sources officielles et points à vérifier",h:`<ul>
+<li><a href="https://www.agirhe-concours.fr/docs/85/brochures/Brochure_concours_psychologue_2027.pdf" target="_blank" rel="noopener">Brochure du concours de psychologue territorial, session 2027</a></li>
+<li><a href="https://www.agirhe-concours.fr/docs/85/brochures/Note_de_cadrage_-_entretien.pdf" target="_blank" rel="noopener">Note de cadrage de l'entretien (centres de gestion)</a></li>
+<li>legifrance.gouv.fr : décrets 92-853 et 93-399, Code général de la fonction publique, CASF, Code pénal.</li>
+<li>cnfpt.fr : formation et ressources sur la fonction publique territoriale.</li>
+<li>Site du centre de gestion qui organise ton concours : calendrier, brochure, fiche de renseignement.</li></ul>
+<div class="warnbox"><b>À vérifier toi-même</b><ul>
+<li>Durée de l'entretien et seuils : des sources plus anciennes donnent 20 minutes ; la brochure 2027 donne 25 minutes dont 10 d'exposé.</li>
+<li>Actualité du département visé : schéma enfance-famille, budget, projets, organigramme.</li>
+<li>Textes récents (loi 3DS, protection de l'enfance) : l'état du droit peut avoir changé.</li>
+<li>Numéros d'articles : à relire sur Légifrance avant de les citer à l'oral.</li></ul></div>`}
+];
+
+/* ============ DONNÉES : QCM (bonne réponse en premier, mélangée à l'affichage) ============ */
+const QCM=[
+{id:'c1',t:'Concours',q:"Combien d'épreuves comporte le concours de psychologue territorial ?",o:["Une seule : un entretien oral d'admission","Une épreuve écrite et un oral","Deux épreuves orales","Un dossier noté et un oral"],e:"Concours sur titres avec une seule épreuve d'admission orale. Pas d'écrit (brochure 2027)."},
+{id:'c2',t:'Concours',q:"Quelle est la durée de l'entretien selon la brochure 2027 ?",o:["25 minutes dont 10 minutes maximum d'exposé","10 minutes au total","45 minutes dont 20 d'exposé","15 minutes sans exposé"],e:"25 minutes, dont 10 minutes au plus d'exposé sur la formation et le projet professionnel."},
+{id:'c3',t:'Concours',q:"Quelle note élimine le candidat ?",o:["Moins de 5/20","Moins de 8/20","Moins de 10/20","Aucune note n'est éliminatoire"],e:"Moins de 5/20 élimine. Pour être admis, il faut au moins 10/20 (le jury peut relever le seuil)."},
+{id:'c4',t:'Concours',q:"La fiche individuelle de renseignement est-elle notée ?",o:["Non, seul l'entretien est noté","Oui, sur 5 points","Oui, elle compte pour la moitié de la note","Seulement pour les titulaires d'un doctorat"],e:"La fiche n'est pas notée. Seul l'entretien avec le jury donne lieu à notation."},
+{id:'c5',t:'Concours',q:"Quel programme réglementaire encadre l'épreuve ?",o:["Aucun programme réglementaire","Le programme du CNFPT","Le seul Code général des collectivités territoriales","Le seul code de déontologie des psychologues"],e:"La réglementation ne fixe aucun programme. Le jury évalue pourtant la perception des enjeux territoriaux : il faut les connaître."},
+{id:'c6',t:'Concours',q:"Qu'obtient le lauréat à l'issue du concours ?",o:["Une inscription sur liste d'aptitude, avant tout recrutement","Un poste dans la collectivité organisatrice","Une titularisation immédiate","Un contrat de trois ans"],e:"Le concours ne donne pas de poste : il faut ensuite être recruté par une collectivité."},
+
+{id:'k1',t:'Collectivités',q:"Quels sont les trois niveaux de collectivités territoriales (hors statuts particuliers) ?",o:["Communes, départements, régions","Communes, EPCI, régions","Départements, régions, État","Communes, métropoles, préfectures"],e:"Les EPCI sont des groupements, pas un niveau de collectivité."},
+{id:'k2',t:'Collectivités',q:"Quel article de la Constitution consacre la libre administration des collectivités et interdit la tutelle de l'une sur l'autre ?",o:["L'article 72","L'article 49","L'article 16","L'article 20"],e:"Article 72 : libre administration, subsidiarité, pas de tutelle d'une collectivité sur une autre."},
+{id:'k3',t:'Collectivités',q:"La loi NOTRe (2015) a notamment...",o:["clarifié les compétences et supprimé la clause générale de compétence des départements et régions","supprimé les départements","créé les communes","transféré l'ASE aux régions"],e:"NOTRe : nouvelle répartition des compétences ; les communes gardent la clause générale."},
+{id:'k4',t:'Collectivités',q:"Qui est chef de file de l'action sociale ?",o:["Le département","La région","La commune uniquement","L'État"],e:"Le département : ASE, PMI, personnes âgées, handicap, insertion."},
+{id:'k5',t:'Collectivités',q:"Qui a la charge des collèges ?",o:["Le département","La région","La commune","L'intercommunalité"],e:"Collèges : département. Lycées : région. Écoles maternelles et élémentaires : commune."},
+{id:'k6',t:'Collectivités',q:"Qui a la charge des lycées ?",o:["La région","Le département","La commune","L'État seul"],e:"Les lycées relèvent de la région."},
+{id:'k7',t:'Collectivités',q:"Quel est l'organe exécutif de la commune ?",o:["Le maire","Le conseil municipal","Le préfet","Le directeur général des services"],e:"Le conseil municipal délibère ; le maire exécute."},
+{id:'k8',t:'Collectivités',q:"Qui exerce le contrôle de légalité des actes des collectivités ?",o:["Le préfet","Le président du département","Le CNFPT","Le Conseil constitutionnel"],e:"Le préfet, qui peut saisir le tribunal administratif (déféré)."},
+{id:'k9',t:'Collectivités',q:"Combien de régions compte la France métropolitaine depuis 2016 ?",o:["13","22","18","9"],e:"13 en métropole ; 18 avec les régions d'outre-mer."},
+{id:'k10',t:'Collectivités',q:"Quelle loi marque l'acte I de la décentralisation ?",o:["La loi Defferre du 2 mars 1982","La loi NOTRe de 2015","La loi 3DS de 2022","La loi MAPTAM de 2014"],e:"Les lois Defferre de 1982-83."},
+{id:'k11',t:'Collectivités',q:"Lequel n'est pas un EPCI à fiscalité propre ?",o:["La région","La communauté de communes","La communauté d'agglomération","La métropole"],e:"La région est une collectivité territoriale, pas un groupement de communes."},
+{id:'k12',t:'Collectivités',q:"Les salaires des agents d'une commune relèvent de quelle section du budget ?",o:["Fonctionnement","Investissement","Dotation","Équilibre"],e:"Les dépenses courantes (dont le personnel) sont en section de fonctionnement."},
+{id:'k13',t:'Collectivités',q:"Un emprunt peut en principe financer...",o:["des dépenses d'investissement","les salaires des agents","toute dépense de fonctionnement","les subventions de fonctionnement"],e:"L'emprunt finance en principe l'investissement."},
+{id:'k14',t:'Collectivités',q:"Que signifie CCAS ?",o:["Centre communal d'action sociale","Comité de coordination de l'aide sociale","Caisse centrale d'assistance sociale","Centre de conseil et d'accueil social"],e:"Établissement public communal d'action sociale."},
+
+{id:'s1',t:'FPT et statut',q:"Quelle loi du 13 juillet 1983 pose les droits et obligations des fonctionnaires ?",o:["La loi n° 83-634 (loi Le Pors)","La loi n° 84-53","La loi du 6 août 2019","La loi Sauvadet"],e:"La loi 84-53 du 26 janvier 1984 concerne spécifiquement la FPT."},
+{id:'s2',t:'FPT et statut',q:"Depuis le 1er mars 2022, les textes statutaires sont regroupés dans...",o:["le Code général de la fonction publique","le Code du travail","le Code général des collectivités territoriales","le Code de l'action sociale et des familles"],e:"Le CGFP, entré en vigueur le 1er mars 2022."},
+{id:'s3',t:'FPT et statut',q:"Quelle est la catégorie et la filière des psychologues territoriaux ?",o:["Catégorie A, filière médico-sociale","Catégorie B, filière sociale","Catégorie A, filière administrative","Catégorie A+, filière technique"],e:"Cadre d'emplois de catégorie A de la filière médico-sociale."},
+{id:'s4',t:'FPT et statut',q:"Que signifie la séparation du grade et de l'emploi ?",o:["Le grade appartient au fonctionnaire, l'emploi à la collectivité","Le grade est attribué par le préfet","L'emploi appartient à l'agent","Le grade dépend de l'emploi occupé"],e:"Le fonctionnaire est titulaire de son grade, pas de son poste."},
+{id:'s5',t:'FPT et statut',q:"Quel organisme assure la formation des agents territoriaux ?",o:["Le CNFPT","Le Conseil d'État","L'INSP","La Cour des comptes"],e:"Centre national de la fonction publique territoriale."},
+{id:'s6',t:'FPT et statut',q:"Quelle instance a remplacé le comité technique et le CHSCT dans la FPT ?",o:["Le comité social territorial","La commission administrative paritaire","Le conseil supérieur de la FPT","Le comité d'entreprise"],e:"Le comité social territorial, mis en place à l'issue des élections professionnelles de 2022."},
+{id:'s7',t:'FPT et statut',q:"Lequel n'est pas un principe du service public ?",o:["La rentabilité","L'égalité","La continuité","L'adaptabilité"],e:"Égalité, continuité, adaptabilité (mutabilité)."},
+{id:'s8',t:'FPT et statut',q:"Quelle est la limite de l'obéissance hiérarchique ?",o:["Un ordre manifestement illégal et de nature à compromettre gravement un intérêt public","Tout ordre contraire à l'avis de l'agent","Tout ordre donné à l'oral","Tout ordre venant d'un élu"],e:"Le fonctionnaire doit se conformer aux instructions, sauf dans ce cas."},
+{id:'s9',t:'FPT et statut',q:"Qui organise généralement le concours de psychologue territorial ?",o:["Un centre de gestion","Le ministère de la Santé","La préfecture","Le Conseil d'État"],e:"Les centres de gestion, pour les collectivités affiliées."},
+{id:'s10',t:'FPT et statut',q:"Quel dispositif est obligatoire dans les collectivités depuis 2020 ?",o:["Un dispositif de signalement des violences, discriminations, harcèlement et agissements sexistes","Un comité d'éthique","Un psychologue du travail dans chaque commune","Un rapport public d'évaluation annuel"],e:"Dispositif de signalement : loi du 6 août 2019 et décret du 13 mars 2020."},
+{id:'s11',t:'FPT et statut',q:"Quel article oblige un fonctionnaire à aviser le procureur d'un crime ou délit connu dans l'exercice de ses fonctions ?",o:["L'article 40 du Code de procédure pénale","L'article 72 de la Constitution","L'article 9 du Code civil","L'article 1240 du Code civil"],e:"Article 40 du CPP. À articuler avec le secret professionnel : exemple de sujet qui peut être posé à l'oral."},
+
+{id:'p1',t:'Psychologue et protection de l\'enfance',q:"Quel texte protège le titre de psychologue ?",o:["L'article 44 de la loi du 25 juillet 1985","Le seul code de déontologie","La loi du 4 mars 2002","La loi du 2 janvier 2002"],e:"Usage du titre réservé aux titulaires du diplôme requis."},
+{id:'p2',t:'Psychologue et protection de l\'enfance',q:"Quel article du Code pénal réprime la violation du secret professionnel ?",o:["L'article 226-13","L'article 223-6","L'article 434-1","L'article 311-1"],e:"226-13. L'article 223-6 vise la non-assistance à personne en danger."},
+{id:'p3',t:'Psychologue et protection de l\'enfance',q:"Quel article du Code pénal prévoit des cas où le secret peut être levé (ex. sévices sur mineur) ?",o:["L'article 226-14","L'article 226-1","L'article 121-1","L'article 432-1"],e:"226-14 : le secret n'est pas opposable dans certaines situations."},
+{id:'p4',t:'Psychologue et protection de l\'enfance',q:"Que signifie CRIP ?",o:["Cellule de recueil des informations préoccupantes","Commission régionale d'intervention psychologique","Centre de référence de l'inspection pédagogique","Cellule de reclassement et d'insertion professionnelle"],e:"Cellule départementale qui recueille, traite et évalue les informations préoccupantes."},
+{id:'p5',t:'Psychologue et protection de l\'enfance',q:"Qui est responsable du recueil des informations préoccupantes ?",o:["Le président du conseil départemental","Le maire","Le préfet","Le recteur"],e:"CASF, art. L.226-3."},
+{id:'p6',t:'Psychologue et protection de l\'enfance',q:"Qui décide d'une AEMO ?",o:["Le juge des enfants","Le président du département seul","Le maire","Le procureur seul"],e:"AEMO = action éducative en milieu ouvert, mesure judiciaire."},
+{id:'p7',t:'Psychologue et protection de l\'enfance',q:"Quel est le numéro national de l'enfance en danger ?",o:["Le 119","Le 115","Le 3919","Le 116 000"],e:"119 (gratuit). 115 : hébergement d'urgence ; 3919 : violences conjugales."},
+{id:'p8',t:'Psychologue et protection de l\'enfance',q:"À qui s'adresse principalement la PMI ?",o:["Futurs parents et enfants de moins de 6 ans","Adolescents de 12 à 18 ans","Personnes âgées dépendantes","Adultes en insertion"],e:"Protection maternelle et infantile, service du département."},
+{id:'p9',t:'Psychologue et protection de l\'enfance',q:"Quelle collectivité gère l'aide sociale à l'enfance ?",o:["Le département","La commune","La région","L'éducation nationale"],e:"Le département, chef de file de l'action sociale."},
+{id:'p10',t:'Psychologue et protection de l\'enfance',q:"Quelle loi de 2005 porte sur l'égalité des droits et des chances des personnes handicapées ?",o:["La loi du 11 février 2005","La loi du 30 juin 1975","La loi du 4 mars 2002","La loi du 5 mars 2007"],e:"2007 : protection de l'enfance ; 2002 : droits des malades ; 1975 : loi d'orientation en faveur des personnes handicapées."},
+{id:'p11',t:'Psychologue et protection de l\'enfance',q:"Qui décide des droits (AAH, PCH, RQTH) au sein de la MDPH ?",o:["La CDAPH","Le préfet","Le maire","La CAF seule"],e:"Commission des droits et de l'autonomie des personnes handicapées."},
+{id:'p12',t:'Psychologue et protection de l\'enfance',q:"Lequel n'est pas un principe général du code de déontologie des psychologues ?",o:["La rentabilité de l'institution employeuse","Le respect des droits de la personne","La compétence","La probité"],e:"Principes : respect des droits de la personne, compétence, responsabilité, probité, qualité scientifique, respect du but assigné."},
+{id:'p13',t:'Psychologue et protection de l\'enfance',q:"À qui est adressé un signalement (par opposition à une information préoccupante) ?",o:["Au procureur de la République","Au maire","Au rectorat","À l'ARS"],e:"Information préoccupante : CRIP du département. Signalement : procureur."},
+
+{id:'k15',t:'Collectivités',q:"À partir de quelle taille de commune un CCAS est-il obligatoire ?",o:["1 500 habitants","500 habitants","5 000 habitants","10 000 habitants"],e:"Obligatoire à partir de 1 500 habitants, facultatif en dessous."},
+{id:'k16',t:'Collectivités',q:"Quelle collectivité conserve la clause générale de compétence ?",o:["La commune","Le département","La région","L'intercommunalité"],e:"Supprimée pour départements et régions par la loi NOTRe de 2015."},
+{id:'k17',t:'Collectivités',q:"Quel seuil minimal de population la loi NOTRe fixe-t-elle pour les EPCI à fiscalité propre ?",o:["15 000 habitants","5 000 habitants","50 000 habitants","100 000 habitants"],e:"15 000 habitants, avec des dérogations."},
+{id:'k18',t:'Collectivités',q:"Qu'est-ce que la déconcentration ?",o:["Le transfert de pouvoirs de l'administration centrale à ses services dans les territoires","Le transfert de compétences de l'État à des collectivités élues","La fusion de communes","La suppression d'un échelon local"],e:"Décentralisation : vers des collectivités élues. Déconcentration : au sein de l'État."},
+{id:'k19',t:'Collectivités',q:"Qui représente l'État dans le département ?",o:["Le préfet","Le président du conseil départemental","Le maire","Le recteur uniquement"],e:"Le préfet, qui exerce notamment le contrôle de légalité."},
+{id:'k20',t:'Collectivités',q:"Qu'est-ce que le directeur général des services (DGS) ?",o:["Le principal responsable administratif des services, sous l'autorité de l'exécutif","Un élu du conseil","Le représentant de l'État","Le comptable public"],e:"Emploi fonctionnel, charnière entre élus et administration."},
+{id:'k21',t:'Collectivités',q:"Quelle collectivité à statut particulier créée en 2015 exerce sur son territoire les compétences d'un département ?",o:["La métropole de Lyon","La métropole de Toulouse","La métropole de Nantes","La métropole de Lille"],e:"Seule la métropole de Lyon a ce statut ; les autres métropoles sont des EPCI."},
+{id:'k22',t:'Collectivités',q:"Quel outil permet aux habitants de décider par un vote d'un projet local ?",o:["Le référendum local décisionnel","Le déféré préfectoral","La question prioritaire de constitutionnalité","Le recours gracieux"],e:"Prévu par l'article 72-1 de la Constitution."},
+{id:'k23',t:'Collectivités',q:"Qui vote le budget d'une commune ?",o:["Le conseil municipal","Le maire seul","Le préfet","Le directeur général des services"],e:"L'organe délibérant vote ; l'exécutif exécute."},
+
+{id:'s12',t:'FPT et statut',q:"Quelle est la durée légale annuelle du travail dans la FPT ?",o:["1 607 heures","1 500 heures","1 800 heures","1 400 heures"],e:"1 607 heures par an."},
+{id:'s13',t:'FPT et statut',q:"Quel organisme gère notamment concours et médecine préventive pour les petites collectivités affiliées ?",o:["Le centre de gestion","Le CNFPT","La préfecture","L'INSP"],e:"Collectivités de moins de 350 fonctionnaires : affiliation obligatoire."},
+{id:'s14',t:'FPT et statut',q:"Quel taux d'emploi de travailleurs handicapés impose la loi aux employeurs publics de 20 agents ou plus ?",o:["6 %","3 %","10 %","15 %"],e:"6 %. Le FIPHFP finance l'insertion dans la fonction publique."},
+{id:'s15',t:'FPT et statut',q:"À quoi sert le FIPHFP ?",o:["À financer l'insertion et le maintien dans l'emploi des personnes handicapées dans la fonction publique","À financer les retraites","À payer les frais de formation","À financer l'ASE"],e:"Fonds pour l'insertion des personnes handicapées dans la fonction publique."},
+{id:'s16',t:'FPT et statut',q:"Quel document recense les risques professionnels d'une collectivité ?",o:["Le document unique d'évaluation des risques professionnels","Le rapport social unique","Le bilan social du CNFPT","Le projet de service"],e:"Le DUERP est un outil central de prévention."},
+{id:'s17',t:'FPT et statut',q:"Que garantit la protection fonctionnelle ?",o:["Une protection de l'agent par sa collectivité contre menaces, violences, injures ou diffamation liées à ses fonctions","Une garantie d'emploi à vie","Une assurance retraite","Un droit au télétravail"],e:"La collectivité protège l'agent et peut prendre en charge sa défense."},
+{id:'s18',t:'FPT et statut',q:"Que recouvre la discrétion professionnelle ?",o:["Ne pas divulguer les informations connues dans l'exercice des fonctions","S'interdire toute opinion publique","Obéir à tout ordre","Déclarer ses revenus"],e:"Distincte du devoir de réserve et du secret professionnel."},
+{id:'s19',t:'FPT et statut',q:"Quel texte, en 2022, a renforcé la protection des lanceurs d'alerte ?",o:["La loi du 21 mars 2022","La loi du 13 juillet 1983","La loi Defferre de 1982","La loi NOTRe de 2015"],e:"La loi du 21 mars 2022 (loi Waserman), après la loi Sapin II de 2016."},
+{id:'s20',t:'FPT et statut',q:"Quelle loi du 26 janvier 1984 concerne spécifiquement la FPT ?",o:["La loi n° 84-53","La loi n° 83-634","La loi n° 2019-828","La loi n° 82-213"],e:"84-53. La 83-634 pose les droits et obligations, la 2019-828 est la loi de transformation de la fonction publique."},
+{id:'s21',t:'FPT et statut',q:"Qui crée les emplois d'une collectivité ?",o:["L'assemblée délibérante","L'autorité territoriale seule","Le préfet","Le centre de gestion"],e:"L'assemblée crée les emplois ; l'autorité territoriale nomme les agents."},
+{id:'s22',t:'FPT et statut',q:"Quelle durée a en principe le stage avant titularisation ?",o:["Un an","Six mois","Deux ans","Trois mois"],e:"En principe un an ; durée variable selon le cadre d'emplois."},
+
+{id:'f1',t:'Finances et service public',q:"Quelle section du budget finance la construction d'une école ?",o:["L'investissement","Le fonctionnement","Les dotations","La dette"],e:"Fonctionnement : dépenses courantes. Investissement : équipements."},
+{id:'f2',t:'Finances et service public',q:"Que signifie DGF ?",o:["Dotation globale de fonctionnement","Direction générale des finances","Dotation générale de formation","Dépense globale de fonctionnement"],e:"Principale dotation de l'État aux collectivités."},
+{id:'f3',t:'Finances et service public',q:"Que fait la chambre régionale des comptes ?",o:["Elle contrôle les comptes et la gestion des collectivités","Elle contrôle la légalité des arrêtés individuels","Elle contrôle la qualité des soins","Elle organise les élections"],e:"Contrôle budgétaire et de gestion, avec le préfet."},
+{id:'f4',t:'Finances et service public',q:"Que vise la péréquation ?",o:["Réduire les inégalités de ressources entre collectivités","Augmenter les impôts locaux","Supprimer les dotations","Fusionner les communes"],e:"Solidarité financière entre territoires."},
+{id:'f5',t:'Finances et service public',q:"Quel document retrace l'exécution du budget de l'année écoulée ?",o:["Le compte administratif (remplacé par le compte financier unique)","Le budget primitif","La décision modificative","Le débat d'orientation budgétaire"],e:"Voté avant le 30 juin de l'année suivante. Le CFU fusionne compte administratif et compte de gestion."},
+{id:'f6',t:'Finances et service public',q:"Quels principes régissent les marchés publics ?",o:["Liberté d'accès, égalité de traitement, transparence","Gré à gré systématique","Priorité obligatoire aux entreprises locales","Anonymat des candidats"],e:"Principes de la commande publique."},
+{id:'f7',t:'Finances et service public',q:"Parmi ces dépenses, laquelle est une dépense sociale obligatoire du département ?",o:["Le RSA","Les subventions culturelles","Les fêtes locales","L'éclairage public communal"],e:"RSA, APA, PCH, ASE : dépenses contraintes."},
+{id:'f8',t:'Finances et service public',q:"Quelle part des dépenses de fonctionnement des départements représentent les dépenses sociales ?",o:["Environ 70 %","Environ 20 %","Environ 40 %","Moins de 10 %"],e:"Ordre de grandeur cité par Départements de France et la presse spécialisée en 2025-2026."},
+
+{id:'a1',t:'Actualité (à vérifier)',q:"Pour quelle période la santé mentale a-t-elle été désignée grande cause nationale ?",o:["2025, puis prolongée en 2026","2020 uniquement","2023 uniquement","2027"],e:"Prolongation annoncée le 27 novembre 2025."},
+{id:'a2',t:'Actualité (à vérifier)',q:"Que souligne le rapport de février 2026 sur le repérage précoce en santé mentale ?",o:["Les troubles psychiques sont la première cause de morbidité et de handicap chez les 15-25 ans","Les troubles psychiques sont rares chez les jeunes","L'accès aux soins est identique partout","La santé mentale relève de l'école seule"],e:"Le rapport insiste aussi sur les disparités territoriales et le rôle des collectivités."},
+{id:'a3',t:'Actualité (à vérifier)',q:"Que signifie PTSM ?",o:["Projet territorial de santé mentale","Plan de transport sanitaire métropolitain","Programme de télésurveillance mobile","Projet de tarification des soins médicaux"],e:"Cadre local de coordination en santé mentale."},
+{id:'a4',t:'Actualité (à vérifier)',q:"Quelle est la contribution spécifique de l'État aux dépenses de protection de l'enfance selon Départements de France (fin 2025) ?",o:["Très minoritaire, de l'ordre de 3 %","Majoritaire","La moitié","Nulle"],e:"Environ 3 % des 11 milliards d'euros assumés par les départements, selon l'association."},
+{id:'a5',t:'Actualité (à vérifier)',q:"Quand ont eu lieu les dernières élections municipales ?",o:["Mars 2026","Mars 2020","Juin 2024","Mars 2014"],e:"Mandat de six ans."},
+{id:'e1',t:'Lois et politiques publiques',q:"Que prévoit la loi du 9 décembre 1905 ?",o:["La séparation des Églises et de l'État","La création des départements","Le statut des fonctionnaires","Le droit de vote des femmes"],e:"Liberté de conscience, aucun culte reconnu ni subventionné."},
+{id:'e2',t:'Lois et politiques publiques',q:"Qui est l'ordonnateur dans une commune ?",o:["Le maire","Le comptable public","Le préfet","Le DGS"],e:"Le comptable public (DGFiP) paie ; séparation ordonnateur-comptable."},
+{id:'e3',t:'Lois et politiques publiques',q:"Quel est l'ordre des phases d'une dépense publique ?",o:["Engagement, liquidation, mandatement, paiement","Paiement, engagement, liquidation, mandatement","Liquidation, engagement, paiement, mandatement","Mandatement, paiement, engagement, liquidation"],e:"Les trois premières relèvent de l'ordonnateur, le paiement du comptable."},
+{id:'e4',t:'Lois et politiques publiques',q:"Quel délai a le préfet pour déférer un acte au tribunal administratif ?",o:["Deux mois","Quinze jours","Six mois","Un an"],e:"Deux mois à compter de la transmission."},
+{id:'e5',t:'Lois et politiques publiques',q:"Quel article de la Constitution encadre les ordonnances ?",o:["L'article 38","L'article 72","L'article 11","L'article 89"],e:"Habilitation par le Parlement, puis ratification."},
+{id:'e6',t:'Lois et politiques publiques',q:"Depuis quand existe la question prioritaire de constitutionnalité ?",o:["2010","1958","1974","2003"],e:"Elle permet à un justiciable de contester une loi déjà en vigueur."},
+{id:'e7',t:'Lois et politiques publiques',q:"Que signifie ZAN ?",o:["Zéro artificialisation nette","Zone d'aménagement naturel","Zone d'activité numérique","Zéro accident national"],e:"Objectif 2050 fixé par la loi Climat et résilience (2021)."},
+{id:'e8',t:'Lois et politiques publiques',q:"Depuis quand le RGPD s'applique-t-il ?",o:["25 mai 2018","1er janvier 2016","6 janvier 1978","1er mars 2022"],e:"La loi Informatique et libertés date de 1978 ; le RGPD de 2018."},
+{id:'e9',t:'Lois et politiques publiques',q:"Quelle loi a créé le droit à l'erreur pour l'usager ?",o:["La loi ESSOC du 10 août 2018","La loi NOTRe","La loi ALUR","La loi Defferre"],e:"Pour un État au service d'une société de confiance."},
+{id:'e10',t:'Lois et politiques publiques',q:"Quelle intercommunalité exerce obligatoirement la GEMAPI ?",o:["L'EPCI à fiscalité propre","La région","Le département","L'État seul"],e:"Compétence obligatoire des EPCI depuis 2018."},
+{id:'e11',t:'Lois et politiques publiques',q:"Qui a remplacé Pôle emploi depuis la loi plein emploi ?",o:["France Travail","France services","La Mission locale","L'APEC"],e:"Loi du 18 décembre 2023."},
+{id:'e12',t:'Lois et politiques publiques',q:"Quelle est la sanction la plus légère du premier groupe ?",o:["L'avertissement","Le blâme","L'exclusion de 3 jours","La révocation"],e:"Premier groupe : avertissement, blâme, exclusion temporaire jusqu'à 3 jours."},
+{id:'e13',t:'Lois et politiques publiques',q:"Que permet le droit de retrait ?",o:["Se retirer d'une situation de danger grave et imminent sans sanction ni retenue de salaire","Refuser toute mission désagréable","Partir en congé sans prévenir","Démissionner sans préavis"],e:"Après avoir alerté l'autorité territoriale."},
+{id:'e14',t:'Lois et politiques publiques',q:"Au-delà de quel montant annuel une convention est-elle obligatoire pour subventionner une association ?",o:["23 000 €","5 000 €","100 000 €","1 500 €"],e:"Convention précisant l'objet, le montant et les conditions."},
+{id:'e15',t:'Lois et politiques publiques',q:"Quel accord encadre le télétravail dans les trois fonctions publiques ?",o:["L'accord-cadre du 13 juillet 2021","La loi Le Pors","La loi du 6 août 2019","Le décret du 13 mars 2020"],e:"Volontariat, réversibilité, indemnisation forfaitaire."},
+{id:'e16',t:'Lois et politiques publiques',q:"Que fait l'Agence France Locale ?",o:["Elle prête aux collectivités qui la détiennent","Elle contrôle les comptes locaux","Elle forme les agents territoriaux","Elle organise les concours"],e:"Banque créée par des collectivités en 2013."},
+{id:'e17',t:'Lois et politiques publiques',q:"Que signifie SPIC ?",o:["Service public industriel et commercial","Service public d'intérêt collectif","Syndicat public intercommunal","Schéma public d'investissement communal"],e:"Financé principalement par les usagers (eau, transports)."},
+{id:'e18',t:'Lois et politiques publiques',q:"Qu'est-ce qui caractérise le style de management « délégatif » ?",o:["Forte autonomie laissée à un collaborateur compétent et motivé","Consignes détaillées et contrôle étroit","Décision imposée sans explication","Absence totale de suivi"],e:"Le style s'adapte à l'autonomie du collaborateur."}
+
+];
+const THEMES=[...new Set(QCM.map(q=>q.t))];
+
+
+
+/* ============ ORGANISATION ============ */
+const CATCOL={P:'#2f7a73',D:'#7a5195',M:'#c9654a',C:'#3a6ea5',S:'#5b8c51',F:'#c27f30',G:'#a0526d',A:'#2b8a9e',E:'#8a6d3b',L:'#5e60ce',X:'#7b8190'};
+const FGROUPS=[
+ {t:'Le concours et le métier',i:'grad',c:'#2f7a73',ids:['f1','f2']},
+ {t:'Institutions et collectivités',i:'landmark',c:'#3a6ea5',ids:['f3','f4','f5','f6','f13']},
+ {t:'Finances locales',i:'coins',c:'#c27f30',ids:['f14']},
+ {t:'Statut et agents',i:'users',c:'#5b8c51',ids:['f7','f8','f15','f16']},
+ {t:'Déontologie et champs d\'intervention',i:'shield',c:'#7a5195',ids:['f9','f10','f11']},
+ {t:'Actualité et sources',i:'news',c:'#2b8a9e',ids:['f17','f12']}
+];
+const GOAL={cards:10,qcm:10,oral:1};
+const TIPS=["Une réponse solide tient en trois temps : définir, illustrer par un exemple vécu, relier aux missions du psychologue territorial.","Au jury, « je ne sais pas, mais voici comment je chercherais » vaut mieux qu'une réponse inventée.","Chronomètre ton exposé : 9 min 30 est idéal, 10 min est la limite.","Relis ta fiche individuelle de renseignement : le jury s'en sert pour te questionner.","Prépare 2 ou 3 faits récents sur le département visé : budget, schéma enfance-famille, projets.","Regarde chaque membre du jury, pas seulement celui qui pose la question.","Sur une mise en situation : écouter, évaluer le danger, alerter selon le circuit, tracer.","Montre que tu connais la différence entre autorité hiérarchique et indépendance technique.","Travaille un peu chaque jour : 20 minutes régulières valent mieux que 3 heures la veille.","Termine ton exposé par une phrase qui ouvre le dialogue avec le jury."];
+
+/* ============ STOCKAGE ============ */
+const DB={mem:{},idb:null,
+ async open(){try{this.idb=await new Promise((res,rej)=>{const to=setTimeout(()=>rej(new Error('timeout')),2000);const r=indexedDB.open('prepa-psy-territorial',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{clearTimeout(to);res(r.result)};r.onerror=()=>{clearTimeout(to);rej(r.error)};r.onblocked=()=>{clearTimeout(to);rej(new Error('blocked'))}})}catch(e){this.idb=null}},
+ get(k,d){return new Promise(res=>{if(!this.idb)return res(k in this.mem?this.mem[k]:d);try{const q=this.idb.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result===undefined?d:q.result);q.onerror=()=>res(d)}catch(e){res(d)}})},
+ set(k,v){this.mem[k]=v;return new Promise(res=>{if(!this.idb)return res();try{const t=this.idb.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=()=>res()}catch(e){res()}})}
+};
+const DEF=()=>({cards:{},qcm:{},sessions:[],notes:{},script:{},days:{},cfg:{date:'',theme:'auto'}});
+let S=DEF();
+const save=k=>DB.set(k,S[k]);
+const tmr={};const saveLater=k=>{clearTimeout(tmr[k]);tmr[k]=setTimeout(()=>save(k),400)};
+function bump(kind){const k=today();const d=S.days[k]||{cards:0,qcm:0,oral:0};d[kind]=(d[kind]||0)+1;S.days[k]=d;save('days')}
+const dayTot=d=>d?(d.cards||0)+(d.qcm||0)+(d.oral||0)*5:0;
+function streak(){let n=0;const d=new Date();if(!dayTot(S.days[dkey(d)]))d.setDate(d.getDate()-1);while(dayTot(S.days[dkey(d)])){n++;d.setDate(d.getDate()-1)}return n}
+
+/* ============ AUDIO ============ */
+let AC=null;
+function initAudio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume()}catch(e){}}
+function beep(n){try{if(AC)for(let i=0;i<n;i++){const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.frequency.value=880;g.gain.value=.07;const t=AC.currentTime+i*.25;o.start(t);o.stop(t+.12)}}catch(e){}try{navigator.vibrate&&navigator.vibrate(n===1?80:[80,60,80,60,80])}catch(e){}}
+
+/* ============ NAVIGATION ============ */
+const NAV=[['accueil','Accueil','home'],['oral','Oral','mic'],['questions','Questions','cards'],['fiches','Fiches','book'],['qcm','QCM','check'],['suivi','Progrès','chart']];
+const VIEWS=NAV.map(n=>n[0]);let CUR='accueil';
+function buildNav(){const h=NAV.map(([v,l,i])=>`<button class="navbtn" data-v="${v}">${ic(i,22)}<span>${l}</span></button>`).join('');$('#botNav').innerHTML=h;$('#sideNav').innerHTML=h}
+function go(v){
+ if(!VIEWS.includes(v))v='accueil';CUR=v;
+ VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});
+ $$('.navbtn').forEach(b=>{b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+ if(location.hash!=='#'+v)try{history.replaceState(null,'','#'+v)}catch(e){}
+ if(v==='accueil')renderHome();if(v==='suivi')renderSuivi();if(v==='qcm'&&Q.s==='menu')renderQcm();if(v==='questions')renderCards();
+ window.scrollTo(0,0);
+}
+
+/* ============ ACCUEIL ============ */
+function renderHome(){
+ const h=new Date().getHours(),greet=h<5?'Bonne nuit':h<12?'Bonjour':h<18?'Bon après-midi':'Bonsoir';
+ const td=S.days[today()]||{cards:0,qcm:0,oral:0};
+ let num='',lab='';
+ if(S.cfg.date){const d=Math.ceil((new Date(S.cfg.date+'T00:00:00')-new Date(today()+'T00:00:00'))/864e5);num=d>0?String(d):d===0?'J':'✓';lab=d>1?'jours avant ton oral':d===1?'jour avant ton oral':d===0?"C'est le jour J. Tu es prête.":'Oral passé'}
+ const ok=CARDS.filter(c=>S.cards[c.id]==='ok').length;
+ const qs=Object.values(S.qcm),tot=qs.reduce((a,x)=>a+x.ok+x.ko,0),good=qs.reduce((a,x)=>a+x.ok,0);
+ const tasks=[
+  {k:'oral',v:'oral',t:'Un exposé chronométré',s:'10 minutes à voix haute',i:'mic',c:'#c9654a'},
+  {k:'cards',v:'questions',t:'10 questions du jury',s:'Réponds avant de voir les pistes',i:'cards',c:'#3a6ea5'},
+  {k:'qcm',v:'qcm',t:'10 questions de QCM',s:'Les connaissances de base',i:'check',c:'#2f7a73'}];
+ const doneN=tasks.filter(t=>(td[t.k]||0)>=GOAL[t.k]).length;
+ const st=streak();
+ const doy=Math.floor((new Date()-new Date(new Date().getFullYear(),0,0))/864e5);
+ $('#v-accueil').innerHTML=`
+ <div class="hero">
+  <h2>${greet} Lisa</h2>
+  <p>${new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</p>
+  <div class="cd">${S.cfg.date&&!$('#v-accueil').dataset.edit?`<div class="num">${esc(num)}</div><small>${esc(lab)}</small><button class="datebtn" data-act="editdate">Modifier</button>`:`<label style="flex:1"><small>Date de ton oral</small><input type="date" id="cfgDate" value="${esc(S.cfg.date)}"></label>`}</div>
+ </div>
+ <div class="h-eyebrow">Ta séance du jour · ${doneN}/3</div>
+ <div class="today">${tasks.map(t=>{const n=Math.min(td[t.k]||0,GOAL[t.k]),done=n>=GOAL[t.k];return `<button class="task ${done?'done':''}" data-act="goto" data-v="${t.v}" style="--c:${t.c}"><span class="tic">${ic(t.i,22)}</span><span><b>${t.t}</b><small>${done?'Fait aujourd\'hui ✓':t.s}</small></span><span class="tr"><span class="small mut">${n}/${GOAL[t.k]}</span>${ring(n/GOAL[t.k],34,4,done?'var(--ok)':t.c)}</span></button>`}).join('')}</div>
+ <div class="card streak" style="margin-top:12px"><span class="fl">${ic('flame',26)}</span><div><b style="font-size:1.05rem">${st?st+' jour'+(st>1?'s':'')+' d\'affilée':'Lance ta série aujourd\'hui'}</b><br><span class="small mut">${st?'Continue, la régularité fait la différence.':'Une seule activité suffit pour démarrer.'}</span></div></div>
+ <div class="h-eyebrow">Ta progression</div>
+ <div class="grid2" style="grid-template-columns:repeat(3,1fr)">
+  <div class="card kpi"><div class="rw">${ring(ok/CARDS.length,70,7,'#3a6ea5')}<span>${Math.round(ok/CARDS.length*100)}%</span></div><small>${ok}/${CARDS.length} questions maîtrisées</small></div>
+  <div class="card kpi"><div class="rw">${ring(tot?good/tot:0,70,7,'#2f7a73')}<span>${tot?Math.round(good/tot*100)+'%':'—'}</span></div><small>réussite au QCM</small></div>
+  <div class="card kpi"><div class="rw">${ring(Math.min(1,S.sessions.length/10),70,7,'#c9654a')}<span>${S.sessions.length}</span></div><small>oraux enregistrés</small></div>
+ </div>
+ <div class="h-eyebrow">Questions par thème</div>
+ <div class="card" style="padding:6px 16px">${Object.entries(CATS).map(([k,v])=>{const l=CARDS.filter(c=>c.c===k),o=l.filter(c=>S.cards[c.id]==='ok').length;return `<button class="themerow" data-act="gocat" data-k="${k}" style="--c:${CATCOL[k]}"><span class="dot"></span><span class="tn"><span class="row sp"><span style="font-weight:600;font-size:.93rem">${esc(v)}</span><span class="small mut">${o}/${l.length}</span></span><div class="bar"><i style="width:${l.length?o/l.length*100:0}%;background:${CATCOL[k]}"></i></div></span>${ic('chev',18)}</button>`}).join('')}</div>
+ <div class="h-eyebrow">Conseil du jour</div>
+ <div class="card tip"><span class="ti">${ic('bulb',22)}</span><p style="margin:0">${esc(TIPS[doy%TIPS.length])}</p></div>
+ <p class="small mut" style="margin-top:22px;text-align:center">Contenu d'entraînement à recouper avec les textes officiels (fiche « Sources et points à vérifier »).</p>`;
+ const di=$('#cfgDate');if(di)di.addEventListener('change',e=>{S.cfg.date=e.target.value;save('cfg');delete $('#v-accueil').dataset.edit;renderHome()});
+}
+
+/* ============ ORAL ============ */
+const T={mode:'expose',run:false,el:0,last:0,iv:null,ph:-1,total:600,deck:[],qi:-1};
+const RS=270,RR=118,RC=2*Math.PI*RR;
+function buildRing(){
+ let ticks='',acc=0;
+ PHASES.forEach((p,i)=>{if(i===0)return;acc+=PHASES[i-1].d;const a=acc/T.total*2*Math.PI-Math.PI/2;const x1=RS/2+(RR-14)*Math.cos(a),y1=RS/2+(RR-14)*Math.sin(a),x2=RS/2+(RR+14)*Math.cos(a),y2=RS/2+(RR+14)*Math.sin(a);ticks+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--bg)" stroke-width="3"/>`});
+ if(T.mode==='full'){acc+=PHASES[PHASES.length-1].d;const a=acc/T.total*2*Math.PI-Math.PI/2;ticks+=`<line x1="${(RS/2+(RR-14)*Math.cos(a)).toFixed(1)}" y1="${(RS/2+(RR-14)*Math.sin(a)).toFixed(1)}" x2="${(RS/2+(RR+14)*Math.cos(a)).toFixed(1)}" y2="${(RS/2+(RR+14)*Math.sin(a)).toFixed(1)}" stroke="var(--bg)" stroke-width="3"/>`}
+ $('#tRing').innerHTML=`<svg viewBox="0 0 ${RS} ${RS}" aria-hidden="true"><circle cx="${RS/2}" cy="${RS/2}" r="${RR}" fill="none" stroke="var(--surf2)" stroke-width="16"/><circle id="tArc" cx="${RS/2}" cy="${RS/2}" r="${RR}" fill="none" stroke="var(--acc)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${RC.toFixed(2)}" stroke-dashoffset="${RC.toFixed(2)}" transform="rotate(-90 ${RS/2} ${RS/2})" style="transition:stroke-dashoffset .3s linear"/>${ticks}</svg><div class="ctr"><div class="tclock" id="tClock">00:00</div><div class="tphase" id="tPhase">Prête ?</div><div class="tsub" id="tSub">sur ${mmss(T.total)}</div></div>`;
+}
+function phaseAt(sec){let c=0;for(let i=0;i<PHASES.length;i++){c+=PHASES[i].d;if(sec<c)return i}return T.mode==='full'?PHASES.length:PHASES.length-1}
+function updateTimer(){
+ const sec=T.el/1000;
+ $('#tClock').textContent=mmss(sec);
+ const arc=$('#tArc');if(arc){arc.style.strokeDashoffset=(RC*(1-Math.min(1,sec/T.total))).toFixed(2);arc.style.stroke=sec>T.total*.92?'var(--coral)':'var(--acc)'}
+ $('#bToggle').innerHTML=ic(T.run?'pause':'play',28);$('#bToggle').setAttribute('aria-label',T.run?'Pause':'Démarrer');
+ if(!T.run&&T.el===0){$('#tPhase').textContent='Prête ?';$('#tSub').textContent='sur '+mmss(T.total);$$('#phList li').forEach(li=>li.classList.remove('cur','past'));return}
+ const p=phaseAt(sec);
+ $$('#phList li').forEach((li,i)=>{li.classList.toggle('cur',i===p);li.classList.toggle('past',i<p)});
+ if(p<PHASES.length){let end=0;for(let i=0;i<=p;i++)end+=PHASES[i].d;$('#tPhase').textContent=PHASES[p].t;$('#tSub').textContent='encore '+mmss(end-sec)+' sur cette partie'}
+ else{$('#tPhase').textContent='Questions du jury';$('#tSub').textContent='reste '+mmss(T.total-sec)}
+ if(p!==T.ph){const first=T.ph===-1;T.ph=p;if(T.run&&!first)beep(1);
+  if(p<PHASES.length){$('#qBox').hidden=true;$('#tTip').textContent=PHASES[p].tip}
+  else{$('#tTip').textContent='Réponds en 1 à 2 minutes par question, puis passe à la suivante.';nextQ()}}
+}
+function nextQ(){if(!T.deck.length||T.qi>=T.deck.length-1){T.deck=shuffle(CARDS);T.qi=-1}T.qi++;const c=T.deck[T.qi];$('#qBox').hidden=false;$('#qCat').textContent=CATS[c.c];$('#qCat').style.color=CATCOL[c.c];$('#qTxt').textContent=c.q}
+function tick(){const n=performance.now();T.el+=n-T.last;T.last=n;if(T.el>=T.total*1000){T.el=T.total*1000;tPause();beep(3);updateTimer();showEval();return}updateTimer()}
+function tStart(){if(T.run)return;if(T.el>=T.total*1000)tReset();T.run=true;T.ph=-1;T.last=performance.now();initAudio();T.iv=setInterval(tick,250);updateTimer()}
+function tPause(){T.run=false;clearInterval(T.iv);updateTimer()}
+function tReset(){T.run=false;clearInterval(T.iv);T.el=0;T.ph=-1;$('#evalBox').hidden=true;$('#qBox').hidden=true;$('#tTip').textContent='Appuie sur lecture pour lancer le chrono. Un bip marque chaque changement de partie.';updateTimer()}
+function setMode(m){T.mode=m;T.total=m==='full'?1500:600;$$('[data-act=mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)));buildRing();tReset()}
+function showEval(){
+ tPause();if(T.el<5000){$('#tTip').textContent="Lance d'abord le chrono quelques secondes.";return}
+ const box=$('#evalBox');box.hidden=false;
+ box.innerHTML=`<h2 style="margin:0 0 4px;font-size:1.25rem">Comment ça s'est passé ?</h2><p class="small mut" style="margin:0">Durée : ${mmss(T.el/1000)} · de 1 (à retravailler) à 5 (solide)</p>`+
+ CRITERES.map((c,i)=>`<div class="sc"><label for="sc${i}">${c}</label><b id="scv${i}">3</b><input type="range" min="1" max="5" value="3" id="sc${i}" data-act="range" data-i="${i}"></div>`).join('')+
+ `<label class="small mut" for="evNote">Ce que je corrige la prochaine fois</label><textarea id="evNote"></textarea><div class="row" style="margin-top:12px"><button class="btn pri" data-act="saveEval">Enregistrer</button><button class="btn ghost" data-act="treset">Ne pas enregistrer</button></div>`;
+ box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function saveEval(){
+ const sc={};CRITERES.forEach((c,i)=>{sc[c]=+$('#sc'+i).value});
+ S.sessions.push({id:Date.now(),d:new Date().toISOString(),mode:T.mode,sec:Math.round(T.el/1000),sc,note:$('#evNote').value.trim()});
+ save('sessions');bump('oral');
+ $('#evalBox').innerHTML=`<div class="row" style="gap:12px"><span style="color:var(--ok)">${ic('check',28)}</span><div><b>Entraînement enregistré.</b><br><span class="small mut">Retrouve l'historique dans Progrès.</span></div></div>`;
+}
+function buildOral(){
+ $('#phList').innerHTML=PHASES.map((p,i)=>`<li><span class="n">${i+1}</span><details><summary><b>${esc(p.t)}</b><span class="pill">${mmss(p.d)}</span></summary><div class="body"><p class="small mut" style="margin:0">${esc(p.tip)}</p><textarea data-script="${p.id}" aria-label="Mes points pour ${esc(p.t)}" placeholder="Ma phrase-clé…">${esc(S.script[p.id]||'')}</textarea></div></details></li>`).join('')
+ +`<li><span class="n">${ic('cards',15)}</span><details><summary><b>Questions du jury</b><span class="pill">15:00</span></summary><div class="body"><p class="small mut" style="margin:0">En mode entretien complet, une question s'affiche automatiquement après l'exposé.</p></div></details></li>`;
+ $('#bReset').innerHTML=ic('reset',22);
+ buildRing();updateTimer();
+}
+
+/* ============ QUESTIONS ============ */
+const C={cat:'all',only:false,deck:[],i:0,show:false};
+function buildDeck(mix){let d=CARDS.filter(c=>(C.cat==='all'||c.c===C.cat)&&(!C.only||S.cards[c.id]!=='ok'));C.deck=mix?shuffle(d):d;C.i=0;C.show=false}
+function renderCards(){
+ $('#cChips').innerHTML=[['all','Toutes',CARDS.length]].concat(Object.entries(CATS).map(([k,v])=>[k,v,CARDS.filter(c=>c.c===k).length])).map(([k,v,n])=>`<button class="chip" data-act="ccat" data-k="${k}" aria-pressed="${C.cat===k}">${k!=='all'?`<span class="dot" style="--c:${CATCOL[k]}"></span>`:''}${esc(v)} <span class="mut" style="font-weight:500">${n}</span></button>`).join('');
+ $('#cAll').setAttribute('aria-pressed',String(!C.only));$('#cOnly').setAttribute('aria-pressed',String(C.only));
+ const n=C.deck.length;$('#cCount').textContent=n?`${C.i+1} / ${n}`:'0';$('#cBar').style.width=n?((C.i+1)/n*100)+'%':'0';
+ if(!n){$('#cView').innerHTML=`<div class="card empty">${ic('check',34)}<p><b>${C.only?'Tout est maîtrisé dans ce thème.':'Aucune question ici.'}</b></p>${C.only?'<button class="btn" data-act="conly" data-v="0">Revoir toutes les questions</button>':''}</div>`;return}
+ const c=C.deck[C.i],st=S.cards[c.id],col=CATCOL[c.c];
+ $('#cView').innerHTML=`<div class="card qcard" style="--c:${col}">
+  <span class="cat"><span class="dot"></span>${esc(CATS[c.c])}</span>
+  ${st?`<span class="status pill" style="${st==='ok'?'color:var(--ok)':'color:var(--gold)'}">${st==='ok'?'Maîtrisée':'À revoir'}</span>`:''}
+  <p class="q">${esc(c.q)}</p>
+  ${C.show?`<ul class="pistes">${c.a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<button class="btn pri block" data-act="creveal">${ic('eye',18)} Voir les pistes</button><p class="hint" style="margin:12px 0 0">Astuce : sur ordinateur, Espace pour révéler, flèches pour naviguer.</p>`}
+ </div>
+ ${C.show?`<div class="actions"><button class="btn ko" data-act="cmark" data-s="rev">${ic('reset',18)} À revoir</button><button class="btn ok" data-act="cmark" data-s="ok">${ic('check',18)} Je maîtrise</button></div>`:''}
+ <div class="navrow"><button class="btn ghost" data-act="cprev" ${C.i===0?'disabled':''}>${ic('left',18)} Précédente</button><button class="btn ghost" data-act="cnext" ${C.i>=n-1?'disabled':''}>Suivante ${ic('right',18)}</button></div>`;
+}
+ICON.eye='<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>';
+
+/* ============ FICHES ============ */
+function renderFiches(q){
+ q=(q||'').trim().toLowerCase();
+ const openIds=$$('#fList details[open]').map(d=>d.dataset.id);
+ const byId=Object.fromEntries(FICHES.map(f=>[f.id,f]));let num=0,html='';
+ FGROUPS.forEach(g=>{
+  const items=g.ids.map(id=>byId[id]).filter(Boolean).map(f=>({f,n:++num})).filter(({f})=>!q||(f.t+' '+f.h.replace(/<[^>]+>/g,' ')+' '+(S.notes[f.id]||'')).toLowerCase().includes(q));
+  if(!items.length)return;
+  html+=`<div class="fgroup" style="--c:${g.c}"><h2><span class="gi">${ic(g.i,18)}</span>${esc(g.t)}</h2>${items.map(({f,n})=>`<details class="fiche" data-id="${f.id}" ${(q||openIds.includes(f.id))?'open':''}><summary><span class="num">${n}</span><span class="t">${esc(f.t)}</span><span class="chev">${ic('chev',18)}</span></summary><div class="fb">${f.h}<div class="notes"><label class="small mut" for="n-${f.id}">Mes notes</label><textarea id="n-${f.id}" data-note="${f.id}" placeholder="Ce que je veux retenir, un exemple à moi…">${esc(S.notes[f.id]||'')}</textarea></div></div></details>`).join('')}</div>`;
+ });
+ $('#fList').innerHTML=html||`<div class="card empty">Aucune fiche ne correspond à « ${esc(q)} ».</div>`;
+}
+
+/* ============ QCM ============ */
+const Q={s:'menu',list:[],i:0,opts:[],ans:null,score:0,wrong:[]};
+const TCOL=['#3a6ea5','#2f7a73','#5b8c51','#7a5195','#c27f30','#2b8a9e','#c9654a','#8a6d3b'];
+function renderQcm(){
+ const v=$('#qView');
+ if(Q.s==='menu'){
+  const errs=QCM.filter(q=>S.qcm[q.id]&&S.qcm[q.id].last===false).length;
+  v.innerHTML=`<div class="tiles">
+   <button class="tile feature" data-act="qstart" data-m="rand"><span style="flex:1"><b style="font-size:1.1rem">Série rapide · 10 questions</b><br><small>Tirées au hasard dans tous les thèmes</small></span>${ic('right',24)}</button>
+   ${THEMES.map((t,i)=>{const l=QCM.filter(q=>q.t===t);let ok=0,n=0;l.forEach(q=>{const s=S.qcm[q.id];if(s){ok+=s.ok;n+=s.ok+s.ko}});const p=n?ok/n:0;return `<button class="tile" data-act="qstart" data-m="theme" data-t="${esc(t)}"><span class="row sp" style="width:100%"><span class="dot" style="--c:${TCOL[i%TCOL.length]}"></span>${ring(p,30,4,TCOL[i%TCOL.length])}</span><b>${esc(t)}</b><small>${l.length} questions${n?' · '+Math.round(p*100)+' %':''}</small></button>`}).join('')}
+   <button class="tile" data-act="qstart" data-m="errs" ${errs?'':'disabled'}><span style="color:var(--coral)">${ic('target',22)}</span><b>Mes erreurs</b><small>${errs?errs+' à retravailler':'Aucune pour l\'instant'}</small></button>
+   <button class="tile" data-act="qstart" data-m="all"><span style="color:var(--mut)">${ic('shuffle',22)}</span><b>Tout le QCM</b><small>${QCM.length} questions mélangées</small></button>
+  </div>`;return}
+ if(Q.s==='run'){
+  const q=Q.list[Q.i];
+  v.innerHTML=`<div class="deckhead"><button class="iconbtn" data-act="qquit" aria-label="Quitter">${ic('left',20)}</button><div class="bar"><i style="width:${(Q.i+(Q.ans!==null?1:0))/Q.list.length*100}%"></i></div><span class="small mut">${Q.i+1}/${Q.list.length}</span></div>
+  <div class="card qrun"><span class="pill">${esc(q.t)}</span><p class="q">${esc(q.q)}</p>
+  ${Q.opts.map((o,i)=>`<button class="opt ${Q.ans!==null?(o.ok?'good':(i===Q.ans?'bad':'')):''}" data-act="qans" data-i="${i}" ${Q.ans!==null?'disabled':''}><span class="l">${'ABCD'[i]}</span><span>${esc(o.t)}</span></button>`).join('')}
+  ${Q.ans!==null?`<div class="fbk" role="status"><b style="color:${Q.opts[Q.ans].ok?'var(--ok)':'var(--bad)'}">${Q.opts[Q.ans].ok?'Bonne réponse.':'Pas tout à fait.'}</b> ${esc(q.e)}</div><button class="btn pri block" data-act="qnext">${Q.i>=Q.list.length-1?'Voir le résultat':'Question suivante'} ${ic('right',18)}</button>`:''}</div>`;return}
+ const pct=Math.round(Q.score/Q.list.length*100);
+ v.innerHTML=`<div class="card result"><div class="rw" style="position:relative;display:inline-grid;place-items:center">${ring(pct/100,130,11,pct>=70?'var(--ok)':pct>=50?'var(--gold)':'var(--coral)')}<span class="big" style="position:absolute;font-size:2rem">${pct}%</span></div>
+ <h2 style="margin:14px 0 4px">${pct>=80?'Excellent travail':pct>=60?'Bon niveau, continue':'Ça progresse, on insiste'}</h2><p class="mut" style="margin:0">${Q.score} bonnes réponses sur ${Q.list.length}</p></div>
+ ${Q.wrong.length?`<div class="h-eyebrow">À retenir</div>${Q.wrong.map(q=>`<div class="card"><b>${esc(q.q)}</b><p style="margin:.4em 0 0"><span style="color:var(--ok);font-weight:600">${esc(q.o[0])}</span><br><span class="small mut">${esc(q.e)}</span></p></div>`).join('')}`:''}
+ <div class="row" style="margin-top:14px"><button class="btn pri" data-act="qstart" data-m="rand">Nouvelle série</button><button class="btn" data-act="qmenu">Retour aux thèmes</button></div>`;
+}
+function qStart(m,t){let l;if(m==='rand')l=shuffle(QCM).slice(0,10);else if(m==='theme')l=shuffle(QCM.filter(q=>q.t===t));else if(m==='errs')l=shuffle(QCM.filter(q=>S.qcm[q.id]&&S.qcm[q.id].last===false));else l=shuffle(QCM);if(!l.length)return;Object.assign(Q,{s:'run',list:l,i:0,score:0,wrong:[],ans:null});qOpts();renderQcm();window.scrollTo(0,0)}
+function qOpts(){const q=Q.list[Q.i];Q.opts=shuffle(q.o.map((t,i)=>({t,ok:i===0})));Q.ans=null}
+function qAnswer(i){if(Q.ans!==null)return;Q.ans=i;const q=Q.list[Q.i],ok=Q.opts[i].ok;const st=S.qcm[q.id]||{ok:0,ko:0,last:null};ok?st.ok++:st.ko++;st.last=ok;S.qcm[q.id]=st;save('qcm');bump('qcm');if(ok)Q.score++;else Q.wrong.push(q);renderQcm()}
+
+/* ============ PROGRÈS ============ */
+function renderSuivi(){
+ const days=[];const d=new Date();d.setDate(d.getDate()-34);for(let i=0;i<35;i++){days.push(dkey(d));d.setDate(d.getDate()+1)}
+ const lvl=t=>t===0?'':t<6?'l1':t<16?'l2':'l3';
+ const active=days.filter(k=>dayTot(S.days[k])).length;
+ const byT=THEMES.map((t,i)=>{let ok=0,ko=0;QCM.filter(q=>q.t===t).forEach(q=>{const s=S.qcm[q.id];if(s){ok+=s.ok;ko+=s.ko}});return{t,ok,ko,c:TCOL[i%TCOL.length]}});
+ const sess=[...S.sessions].reverse();
+ const first=new Date(days[0]+'T00:00:00').getDay();const lbl=['D','L','M','M','J','V','S'];
+ $('#v-suivi').innerHTML=`<h1 class="h-page">Progrès</h1><p class="lead">Ta régularité, tes points forts et ceux à travailler.</p>
+ <div class="card"><div class="row sp" style="margin-bottom:10px"><b>5 dernières semaines</b><span class="pill">${ic('flame',14)} ${streak()} j · ${active} jours actifs</span></div>
+ <div class="heatlbl">${Array.from({length:7},(_,i)=>`<span>${lbl[(first+i)%7]}</span>`).join('')}</div>
+ <div class="heat">${days.map(k=>`<span class="${lvl(dayTot(S.days[k]))} ${k===today()?'td':''}" title="${k}"></span>`).join('')}</div></div>
+ <div class="h-eyebrow">QCM par thème</div>
+ <div class="card">${byT.map(x=>{const n=x.ok+x.ko,p=n?Math.round(x.ok/n*100):0;return `<div style="margin:0 0 14px"><div class="row sp small"><span style="font-weight:600">${esc(x.t)}</span><span class="mut">${n?p+' % · '+n+' réponses':'pas encore fait'}</span></div><div class="bar" style="margin-top:6px"><i style="width:${p}%;background:${x.c}"></i></div></div>`}).join('')}</div>
+ <div class="h-eyebrow">Entraînements oraux</div>
+ ${sess.length?sess.map(s=>{const v=Object.values(s.sc),avg=v.reduce((a,b)=>a+b,0)/v.length,weak=Object.entries(s.sc).sort((a,b)=>a[1]-b[1])[0];return `<div class="card sess"><span class="av">${avg.toFixed(1)}</span><div style="flex:1;min-width:0"><b>${new Date(s.d).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})} · ${s.mode==='full'?'entretien complet':'exposé'}</b><br><span class="small mut">${mmss(s.sec)} · à travailler : ${esc(weak[0])}</span>${s.note?`<p style="margin:.4em 0 0;font-size:.93rem">${esc(s.note)}</p>`:''}</div></div>`}).join(''):`<div class="card empty">${ic('mic',30)}<p>Aucun entraînement enregistré.</p><button class="btn pri" data-act="goto" data-v="oral">Faire un exposé</button></div>`}
+ <div class="h-eyebrow">Sauvegarde</div>
+ <div class="card"><p class="small mut" style="margin-top:0">Tes données restent dans ce navigateur. Copie la sauvegarde pour la garder ou la passer sur un autre appareil, puis colle-la ici pour restaurer.</p>
+ <div class="row"><button class="btn" data-act="copy">${ic('copy',18)} Copier la sauvegarde</button><label class="btn">Ouvrir un fichier<input type="file" id="impFile" accept=".json,application/json,text/plain" hidden></label></div>
+ <label class="small mut" for="impTxt" style="margin-top:14px">Coller une sauvegarde</label><textarea id="impTxt" placeholder="{ … }"></textarea>
+ <div class="row" style="margin-top:8px"><button class="btn pri" data-act="import">Restaurer</button><button class="btn ghost danger" data-act="resetask">Tout effacer</button></div>
+ <p id="impMsg" class="small" role="status"></p><div id="resetBox"></div>
+ <textarea id="expTxt" readonly aria-label="Contenu de la sauvegarde" style="position:absolute;left:-9999px;height:1px">${esc(JSON.stringify(S))}</textarea></div>`;
+ $('#impFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#impTxt').value=r.result;doImport()};r.readAsText(f)});
+}
+async function doImport(){const msg=$('#impMsg');try{const o=JSON.parse($('#impTxt').value);const d=DEF();let n=0;for(const k of Object.keys(d)){if(o[k]!==undefined&&typeof o[k]===typeof d[k]&&Array.isArray(o[k])===Array.isArray(d[k])){S[k]=o[k];await save(k);n++}}msg.textContent=n?'Sauvegarde restaurée.':'Rien à restaurer dans ce texte.';msg.style.color=n?'var(--ok)':'var(--gold)';if(n){applyTheme();buildOral();renderFiches('');setTimeout(renderSuivi,700)}}catch(e){msg.textContent="Ce texte n'est pas une sauvegarde valide.";msg.style.color='var(--bad)'}}
+async function copyBackup(btn){const t=$('#expTxt');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){}if(!ok){t.focus();t.select();try{ok=document.execCommand('copy')}catch(e){}}btn.innerHTML=ok?ic('check',18)+' Copiée':'Copie impossible ici'}
+
+/* ============ THÈME ============ */
+function applyTheme(){const t=S.cfg.theme;t==='auto'?document.documentElement.removeAttribute('data-theme'):document.documentElement.setAttribute('data-theme',t);const b=$('#themeBtn');b.innerHTML=ic('moon',20);b.title='Thème : '+({auto:'automatique',light:'clair',dark:'sombre'}[t])}
+
+/* ============ ÉVÉNEMENTS ============ */
+document.addEventListener('click',e=>{
+ const nb=e.target.closest('.navbtn');if(nb){go(nb.dataset.v);return}
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ switch(a){
+  case 'goto':go(b.dataset.v);break;
+  case 'gocat':C.cat=b.dataset.k;C.only=false;buildDeck(true);go('questions');break;
+  case 'editdate':$('#v-accueil').dataset.edit='1';renderHome();$('#cfgDate')&&$('#cfgDate').focus();break;
+  case 'theme':S.cfg.theme=S.cfg.theme==='auto'?'light':S.cfg.theme==='light'?'dark':'auto';applyTheme();save('cfg');break;
+  case 'mode':setMode(b.dataset.m);break;
+  case 'ttoggle':T.run?tPause():tStart();break;
+  case 'treset':tReset();break;
+  case 'tfinish':showEval();break;
+  case 'nextq':nextQ();break;
+  case 'saveEval':saveEval();break;
+  case 'ccat':C.cat=b.dataset.k;buildDeck(true);renderCards();break;
+  case 'conly':C.only=b.dataset.v==='1';buildDeck(true);renderCards();break;
+  case 'cshuf':buildDeck(true);renderCards();break;
+  case 'creveal':C.show=true;renderCards();break;
+  case 'cmark':{const c=C.deck[C.i];S.cards[c.id]=b.dataset.s;save('cards');bump('cards');if(C.i<C.deck.length-1){C.i++;C.show=false}renderCards();break}
+  case 'cprev':if(C.i>0){C.i--;C.show=false;renderCards()}break;
+  case 'cnext':if(C.i<C.deck.length-1){C.i++;C.show=false;renderCards()}break;
+  case 'qstart':qStart(b.dataset.m,b.dataset.t);break;
+  case 'qans':qAnswer(+b.dataset.i);break;
+  case 'qnext':if(Q.i>=Q.list.length-1){Q.s='end';renderQcm()}else{Q.i++;qOpts();renderQcm()}break;
+  case 'qquit':case 'qmenu':Q.s='menu';renderQcm();break;
+  case 'copy':copyBackup(b);break;
+  case 'import':doImport();break;
+  case 'resetask':$('#resetBox').innerHTML='<div class="warnbox"><b>Effacer toute la progression ?</b> Cette action est définitive.<div class="row" style="margin-top:10px"><button class="btn danger" data-act="resetgo">Oui, tout effacer</button><button class="btn" data-act="resetno">Annuler</button></div></div>';break;
+  case 'resetno':$('#resetBox').innerHTML='';break;
+  case 'resetgo':(async()=>{S=DEF();for(const k of Object.keys(S))await save(k);applyTheme();buildOral();buildDeck(true);renderFiches('');renderSuivi()})();break;
+ }
+});
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset.act==='range')$('#scv'+t.dataset.i).textContent=t.value;
+ if(t.id==='fSearch')renderFiches(t.value);
+ if(t.dataset.note){S.notes[t.dataset.note]=t.value;saveLater('notes')}
+ if(t.dataset.script){S.script[t.dataset.script]=t.value;saveLater('script')}
+});
+document.addEventListener('keydown',e=>{
+ if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+ if(CUR==='questions'&&C.deck.length){
+  if(e.key===' '&&!C.show){e.preventDefault();C.show=true;renderCards()}
+  else if(e.key==='ArrowRight'&&C.i<C.deck.length-1){C.i++;C.show=false;renderCards()}
+  else if(e.key==='ArrowLeft'&&C.i>0){C.i--;C.show=false;renderCards()}
+ }
+ if(CUR==='qcm'&&Q.s==='run'&&Q.ans===null&&/^[1-4a-dA-D]$/.test(e.key)){const i=/\d/.test(e.key)?+e.key-1:'abcd'.indexOf(e.key.toLowerCase());if(i<Q.opts.length)qAnswer(i)}
+});
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+
+/* ============ DÉMARRAGE ============ */
+(async function init(){
+ buildNav();$('#sIc').outerHTML=ic('search',18);$('#bShuf').innerHTML=ic('shuffle',20);
+ applyTheme();buildOral();buildDeck(true);renderFiches('');renderQcm();go(location.hash.slice(1)||'accueil');
+ await DB.open();if(!DB.idb)$('#dbwarn').hidden=false;
+ const d=DEF();for(const k of Object.keys(d)){const v=await DB.get(k,d[k]);S[k]=(typeof v===typeof d[k]&&Array.isArray(v)===Array.isArray(d[k]))?v:d[k]}
+ if(!S.cfg.theme)S.cfg.theme='auto';
+ applyTheme();buildOral();buildDeck(true);renderFiches('');renderQcm();
+ go(location.hash.slice(1)||'accueil');
+ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+})();
+if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
